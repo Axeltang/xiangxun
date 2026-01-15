@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xiangxun.mapper.UserMapper">
+
+    <!-- 根据openid查询用户 -->
+    <select id="selectByOpenid" resultType="com.xiangxun.entity.User">
+        SELECT * FROM user WHERE openid = #{openid}
+    </select>
+    
+    <!-- 根据openid查询用户（包含已删除用户） -->
+    <select id="selectByOpenidIncludeDeleted" resultType="com.xiangxun.entity.User">
+        SELECT id, openid, nickname, avatar_url, gender, phone, created_at, updated_at, deleted_at FROM user WHERE openid = #{openid}
+    </select>
+
+</mapper>

@@ -1,0 +1,50 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/deviceList/deviceList",
+    "pages/deviceDetail/deviceDetail",
+    "pages/deviceControl/deviceControl",
+    "pages/addDevice/addDevice",
+    "pages/fragranceRecommend/fragranceRecommend",
+    "pages/sceneMode/sceneMode",
+    "pages/fragranceLibrary/fragranceLibrary",
+    "pages/fragranceDetail/fragranceDetail",
+    "pages/community/community",
+    "pages/commentDetail/commentDetail",
+    "pages/publishPost/publishPost",
+    "pages/sceneSettings/sceneSettings",
+    "pages/usageStats/usageStats",
+    "pages/logs/logs",
+    "pages/test_device_management/test_device_management",
+    "pages/sceneMode/sceneMode.json"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "智能香薰",
+    "navigationBarBackgroundColor": "#ffffff"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#6699ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/deviceList/deviceList",
+        "text": "设备"
+      },
+      {
+        "pagePath": "pages/community/community",
+        "text": "社区"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

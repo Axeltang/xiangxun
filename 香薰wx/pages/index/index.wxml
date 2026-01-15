@@ -1,0 +1,63 @@
+<!--index.wxml-->
+<view class="container">
+  <!-- 应用标题 -->
+  <view class="app-header">
+    <text class="app-title">智能香薰</text>
+    <text class="app-subtitle">让生活更有香气</text>
+  </view>
+
+  <!-- 推荐香薰展示区 -->
+  <view class="featured-section">
+    <view class="featured-image-container">
+      <image class="featured-image" src="/images/plants/lavender.jpg" mode="aspectFill"></image>
+      <view class="featured-overlay">
+        <text class="featured-title">今日推荐</text>
+        <text class="featured-subtitle">薰衣草香薰 - 放松身心</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能入口区域 -->
+  <view class="features">
+    <view class="feature-item" bindtap="gotoDeviceList">
+      <view class="feature-icon-container">
+        <image class="feature-icon" src="/images/home-icons/device.svg" mode="aspectFit"></image>
+      </view>
+      <text class="feature-text">设备列表</text>
+    </view>
+    <view class="feature-item" bindtap="gotoFragranceRecommend">
+      <view class="feature-icon-container">
+        <image class="feature-icon" src="/images/home-icons/fragrance.svg" mode="aspectFit"></image>
+      </view>
+      <text class="feature-text">香薰推荐</text>
+    </view>
+    <view class="feature-item" bindtap="gotoSceneMode">
+      <view class="feature-icon-container">
+        <image class="feature-icon" src="/images/home-icons/scene.svg" mode="aspectFit"></image>
+      </view>
+      <text class="feature-text">场景模式</text>
+    </view>
+    <view class="feature-item" bindtap="gotoFragranceLibrary">
+      <view class="feature-icon-container">
+        <image class="feature-icon" src="/images/home-icons/library.svg" mode="aspectFit"></image>
+      </view>
+      <text class="feature-text">香薰库</text>
+    </view>
+  </view>
+
+  <!-- 快捷操作区域 -->
+  <view class="quick-actions">
+    <view class="action-card" bindtap="gotoAddDevice">
+      <view class="action-icon-container">
+        <image class="action-icon" src="/images/home-icons/timer.svg" mode="aspectFit"></image>
+      </view>
+      <text class="action-text">添加设备</text>
+    </view>
+    <view class="action-card" bindtap="gotoCommunity">
+      <view class="action-icon-container">
+        <image class="action-icon" src="/images/home-icons/community.svg" mode="aspectFit"></image>
+      </view>
+      <text class="action-text">社区交流</text>
+    </view>
+  </view>
+</view>

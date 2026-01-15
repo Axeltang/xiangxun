@@ -1,0 +1,221 @@
+<!-- 设备详情页面 - 香薰设备控制 -->
+<view class="device-detail-container">
+  <!-- 顶部导航栏 -->
+  <view class="top-nav">
+    <view class="nav-left" bindtap="onBackToDeviceList">
+      <view class="back-arrow">
+        <text class="arrow-left">←</text>
+      </view>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">设备详情</text>
+    </view>
+    <view class="nav-right">
+      <view class="refresh-btn" bindtap="onPullDownRefresh">
+        <text class="refresh-icon">⟳</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <block wx:if="{{isLoading}}">
+    <view class="loading-container">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">正在连接设备...</text>
+    </view>
+  </block>
+
+  <!-- 设备详情 -->
+  <block wx:elif="{{device}}">
+    <!-- 设备信息卡片 -->
+    <view class="device-info-card">
+      <view class="device-header">
+        <view class="device-icon-container">
+          <view class="device-icon {{device.isConnected ? 'connected' : 'disconnected'}}">
+            <image class="device-image" src="{{device.image || '/images/devices/aroma-device.jpg'}}" mode="aspectFit"></image>
+          </view>
+          <view class="status-indicator {{device.isConnected ? 'connected' : 'disconnected'}}">
+            <text class="status-text">{{device.isConnected ? '在线' : '离线'}}</text>
+          </view>
+        </view>
+        <view class="device-basic-info">
+          <text class="device-name">{{device.deviceName || '香薰设备'}}</text>
+          <text class="device-sn">设备ID: {{device.deviceSn || '未知'}}</text>
+        </view>
+      </view>
+      <view class="device-status">
+        <text class="status-label">状态: </text>
+        <text class="status-value {{device.isConnected ? 'online' : 'offline'}}">{{device.isConnected ? '已连接' : '未连接'}}</text>
+      </view>
+    </view>
+
+    <!-- 电源控制卡片 -->
+    <view class="control-card">
+      <view class="card-title">电源控制</view>
+      <view class="power-control-section">
+        <view class="power-info">
+          <text class="power-label">电源开关</text>
+          <text class="power-status {{isOn ? 'on' : 'off'}}">{{isOn ? '开启' : '关闭'}}</text>
+        </view>
+        <view class="power-switch-container">
+          <switch class="power-switch" checked="{{isOn}}" bindchange="onSwitchChange" color="#4CAF50"></switch>
+        </view>
+      </view>
+    </view>
+
+    <!-- 香氛控制卡片 -->
+    <view class="control-card">
+      <view class="card-title">香氛控制</view>
+      <view class="fragrance-control">
+        <!-- 喷头1 -->
+        <view class="pump-control">
+          <view class="pump-header">
+            <text class="pump-name">喷头1</text>
+            <text class="pump-intensity">{{intensity1}}%</text>
+          </view>
+          <slider 
+            class="intensity-slider" 
+            min="0" 
+            max="100" 
+            value="{{intensity1}}" 
+            bindchange="onIntensity1Change"
+            activeColor="#FF6B6B"
+            backgroundColor="#E0E0E0"
+          ></slider>
+          <view class="slider-labels">
+            <text class="label-min">轻柔</text>
+            <text class="label-max">浓郁</text>
+          </view>
+        </view>
+        
+        <!-- 喷头2 -->
+        <view class="pump-control">
+          <view class="pump-header">
+            <text class="pump-name">喷头2</text>
+            <text class="pump-intensity">{{intensity2}}%</text>
+          </view>
+          <slider 
+            class="intensity-slider" 
+            min="0" 
+            max="100" 
+            value="{{intensity2}}" 
+            bindchange="onIntensity2Change"
+            activeColor="#4ECDC4"
+            backgroundColor="#E0E0E0"
+          ></slider>
+          <view class="slider-labels">
+            <text class="label-min">轻柔</text>
+            <text class="label-max">浓郁</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 灯光控制卡片 -->
+    <view class="control-card">
+      <view class="card-title">灯光控制</view>
+      
+      <!-- 灯光预览 -->
+      <view class="light-preview-container">
+        <view class="light-preview" style="background-color: {{lightColor}}; opacity: {{lightBrightness / 100}}">
+          <text class="preview-label">灯光效果</text>
+        </view>
+      </view>
+      
+      <!-- 亮度调节 -->
+      <view class="light-control-section">
+        <view class="control-header">
+          <text class="control-label">亮度</text>
+          <text class="control-value">{{lightBrightness}}%</text>
+        </view>
+        <slider 
+          class="brightness-slider" 
+          min="0" 
+          max="100" 
+          value="{{lightBrightness}}" 
+          bindchange="onBrightnessChange"
+          activeColor="#FFD93D"
+          backgroundColor="#E0E0E0"
+        ></slider>
+      </view>
+      
+      <!-- 颜色选择 -->
+      <view class="color-control-section">
+        <view class="control-header">
+          <text class="control-label">颜色</text>
+        </view>
+        <view class="preset-colors">
+          <view 
+            class="color-item" 
+            wx:for="{{presetColors}}" 
+            wx:key="value"
+            data-color="{{item.value}}"
+            bindtap="onPresetColorSelect"
+            style="background-color: {{item.value}}; border: {{lightColor === item.value ? '2px solid #4CAF50' : '2px solid transparent'}}"
+          >
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 定时设置卡片 -->
+    <view class="control-card">
+      <view class="card-title">定时设置</view>
+      <view class="timer-control-section">
+        <view class="control-header">
+          <text class="control-label">运行时间</text>
+          <text class="control-value">{{timer === 0 ? '关闭' : timer + '分钟'}}</text>
+        </view>
+        <picker class="timer-picker" value="{{timerOptions.indexOf(timer)}}" range="{{timerOptions}}" bindchange="onTimerChange">
+          <view class="picker-container">
+            <text class="picker-text">{{timer === 0 ? '选择运行时间' : timer + '分钟'}}</text>
+            <text class="picker-arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 设备信息卡片 -->
+    <view class="info-card">
+      <view class="card-title">设备信息</view>
+      <view class="info-list">
+        <view class="info-item">
+          <text class="info-label">设备类型</text>
+          <text class="info-value">{{device.deviceType || '标准型'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">固件版本</text>
+          <text class="info-value">{{device.firmwareVersion || '1.0.0'}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-label">最后更新</text>
+          <text class="info-value">{{lastUpdateTime || '未知'}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 场景模式卡片 -->
+    <view class="scene-mode-card">
+      <view class="card-title">场景模式</view>
+      <view class="scene-mode-content">
+        <text class="scene-mode-desc">选择预设的香薰场景模式，一键切换设备状态</text>
+        <button class="scene-mode-btn" bindtap="navigateToSceneMode">
+          <text class="btn-icon">🎭</text>
+          <text class="btn-text">选择场景模式</text>
+        </button>
+      </view>
+    </view>
+  </block>
+
+  <!-- 设备不存在 -->
+  <block wx:else>
+    <view class="error-container">
+      <text class="error-icon">⚠️</text>
+      <text class="error-title">设备不存在</text>
+      <text class="error-desc">无法找到该设备，请检查设备ID是否正确</text>
+      <view class="back-btn" bindtap="onBackToDeviceList">
+        <text class="btn-text">返回设备列表</text>
+      </view>
+    </view>
+  </block>
+</view>

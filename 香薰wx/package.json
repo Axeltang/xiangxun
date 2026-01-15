@@ -1,0 +1,13 @@
+{
+  "name": "xiangxun-miniprogram",
+  "version": "1.0.0",
+  "description": "香薰设备小程序前端",
+  "scripts": {
+    "dev": "node ./utils/dev-tools.js",
+    "build": "node ./utils/build-tools.js"
+  },
+  "dependencies": {
+    "@babel/runtime": "^7.28.4",
+    "axios": "^1.13.2"
+  }
+}

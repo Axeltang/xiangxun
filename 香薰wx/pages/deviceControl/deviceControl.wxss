@@ -1,0 +1,516 @@
+/* 香薰设备控制面板样式 */
+@import '../../styles/theme.wxss';
+
+.device-control-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  padding: 0 24rpx;
+  box-sizing: border-box;
+}
+
+/* 页面头部 */
+.page-header {
+  padding: 40rpx 0 24rpx;
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.back-icon {
+  width: 48rpx;
+  height: 48rpx;
+  padding: 8rpx;
+  border-radius: var(--border-radius-full);
+  transition: var(--transition);
+}
+
+.back-icon:active {
+  background-color: var(--bg-tertiary);
+}
+
+.page-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.5rpx;
+}
+
+.header-placeholder {
+  width: 48rpx;
+}
+
+.page-subtitle {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* 设备状态卡片 */
+.device-status-card {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  border-radius: 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.device-info {
+  display: flex;
+  align-items: center;
+  padding: 24px;
+}
+
+.device-image-container {
+  position: relative;
+  margin-right: 24px;
+}
+
+.device-image {
+  width: 120px;
+  height: 120px;
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* 设备连接状态图标 */
+.device-connection-status {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  z-index: 2;
+}
+
+.connection-indicator {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border: 2px solid #fff;
+}
+
+.connection-indicator.online {
+  background-color: #4caf50;
+}
+
+.connection-indicator.offline {
+  background-color: #f44336;
+}
+
+.connection-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.device-details {
+  flex: 1;
+}
+
+.device-name {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.device-sn {
+  display: block;
+  font-size: 14px;
+  color: #6c757d;
+  margin-bottom: 16px;
+}
+
+.device-status,
+.websocket-status {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.status-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 8px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8);
+}
+
+.status-indicator.online {
+  background-color: #4caf50;
+}
+
+.status-indicator.offline {
+  background-color: #f44336;
+}
+
+.status-text {
+  font-size: 14px;
+  color: #495057;
+}
+
+.last-update {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.update-time {
+  font-size: 12px;
+  color: #6c757d;
+}
+
+.device-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 24rpx;
+  padding: 32rpx;
+}
+
+.device-image {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-md);
+  background-color: var(--bg-tertiary);
+}
+
+.device-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.device-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.device-sn {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.device-status {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-bottom: 8rpx;
+}
+
+.websocket-status {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-bottom: 8rpx;
+}
+
+.last-update {
+  margin-top: 8rpx;
+}
+
+.update-time {
+  font-size: 22rpx;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+.status-indicator {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: var(--border-radius-full);
+}
+
+.status-indicator.online {
+  background-color: var(--success-color);
+  box-shadow: 0 0 12rpx var(--success-glow);
+}
+
+.status-indicator.offline {
+  background-color: var(--text-light);
+}
+
+.status-text {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+/* 控制卡片 */
+.control-card {
+  margin-bottom: 24rpx;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 24rpx;
+}
+
+.card-icon {
+  width: 40rpx;
+  height: 40rpx;
+  color: var(--primary-color);
+}
+
+/* 电源控制 */
+.power-control {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+}
+
+.control-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.control-label {
+  font-size: 28rpx;
+  color: var(--text-primary);
+}
+
+.control-status {
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.control-status.on {
+  color: var(--success-color);
+}
+
+.control-status.off {
+  color: var(--text-secondary);
+}
+
+.power-switch {
+  transform: scale(1.2);
+}
+
+/* 香氛控制 */
+.pump-control {
+  margin-bottom: 32rpx;
+}
+
+.pump-control:last-child {
+  margin-bottom: 0;
+}
+
+.control-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.control-title {
+  font-size: 28rpx;
+  color: var(--text-primary);
+}
+
+.control-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--primary-color);
+  background: linear-gradient(135deg, var(--primary-color), #3a86ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.intensity-slider {
+  width: 100%;
+  height: 8rpx;
+}
+
+/* 定时控制 */
+.timer-control {
+  margin-bottom: 24rpx;
+}
+
+.timer-control:last-child {
+  margin-bottom: 0;
+}
+
+.timer-label {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  margin-bottom: 16rpx;
+}
+
+.timer-selector {
+  position: relative;
+}
+
+.time-picker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  background-color: var(--bg-tertiary);
+  border-radius: var(--border-radius-lg);
+  transition: var(--transition);
+}
+
+.time-picker:active {
+  background-color: var(--border-color);
+}
+
+.time-value {
+  font-size: 28rpx;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.picker-icon {
+  width: 32rpx;
+  height: 32rpx;
+  color: var(--text-secondary);
+}
+
+/* 灯光控制 */
+.light-control {
+  margin-bottom: 24rpx;
+}
+
+.color-picker-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.color-picker-label {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  margin-bottom: 16rpx;
+}
+
+.color-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.color-option {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: var(--border-radius-full);
+  border: 4rpx solid transparent;
+  transition: var(--transition);
+  position: relative;
+}
+
+.color-option.active {
+  border-color: var(--primary-color);
+  transform: scale(1.1);
+}
+
+.color-option.active::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24rpx;
+  height: 24rpx;
+  background-color: white;
+  border-radius: var(--border-radius-full);
+}
+
+.color-hex {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: 8rpx;
+}
+
+.brightness-control {
+  margin-top: 24rpx;
+}
+
+.brightness-label {
+  display: block;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  margin-bottom: 16rpx;
+}
+
+.brightness-slider {
+  width: 100%;
+  height: 8rpx;
+}
+
+/* 快捷操作按钮 */
+.quick-actions {
+  display: flex;
+  gap: 16rpx;
+  margin: 32rpx 0 64rpx;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 24rpx;
+  border-radius: var(--border-radius-lg);
+  font-size: 28rpx;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.action-icon {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 响应式设计 */
+@media (max-width: 375rpx) {
+  .device-info {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .quick-actions {
+    flex-direction: column;
+  }
+}

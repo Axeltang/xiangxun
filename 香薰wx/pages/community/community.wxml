@@ -1,0 +1,306 @@
+<!-- community.wxml -->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header fade-in">
+    <text class="page-title">社区发现</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在加载社区内容...</text>
+  </view>
+
+  <!-- 内容区域 -->
+  <view wx:else class="content">
+    <!-- 轮播图组件 -->
+    <view class="banner-container card shadow-sm fade-in">
+      <swiper 
+        class="banner-swiper" 
+        autoplay="{{true}}" 
+        interval="3000" 
+        duration="500" 
+        circular="{{true}}" 
+        indicator-dots="{{true}}" 
+        indicator-color="rgba(255, 255, 255, 0.5)" 
+        indicator-active-color="#fff"
+        previous-margin="0"
+        next-margin="0"
+      >
+        <swiper-item wx:for="{{banners}}" wx:key="id" bindtap="onBannerTap" data-banner="{{item}}">
+          <image class="banner-image" src="{{item.image || '/images/plants/lavender.jpg'}}" mode="aspectFill" lazy-load="{{true}}" />
+        </swiper-item>
+      </swiper>
+    </view>
+    
+    <!-- 轮播/榜单切换组件 -->
+    <view class="ranking-container card shadow-sm fade-in">
+      <!-- 标题和Tab切换 -->
+      <view class="ranking-header">
+        <view class="ranking-title">热门榜单</view>
+        <view class="tab-container">
+          <view 
+            wx:for="{{tabList}}" 
+            wx:key="id"
+            class="tab-item {{currentTab === index ? 'active' : ''}}"
+            data-index="{{index}}"
+            bindtap="onTabChange"
+          >
+            {{item.name}}
+          </view>
+        </view>
+      </view>
+      
+      <!-- 轮播切换内容 -->
+      <swiper 
+        class="ranking-swiper"
+        current="{{currentTab}}"
+        bindchange="onSwiperChange"
+        autoplay="{{true}}"
+        interval="5000"
+        duration="1000"
+      >
+        <!-- 热门香型榜 -->
+        <swiper-item>
+          <view class="ranking-content">
+            <view 
+              wx:for="{{fragranceRank}}" 
+              wx:key="id"
+              class="ranking-item"
+              data-fragrance="{{item}}"
+              bindtap="onFragranceTap"
+            >
+              <view class="rank-number">{{index + 1}}</view>
+              <image class="rank-image" src="{{item.image || '/images/plants/lavender.jpg'}}" mode="aspectFill" />
+              <view class="rank-info">
+                <view class="rank-name">{{item.name}}</view>
+                <view class="rank-score">热度值：{{item.popularity}}</view>
+              </view>
+            </view>
+          </view>
+        </swiper-item>
+        
+        <!-- 热门场景榜 -->
+        <swiper-item>
+          <view class="ranking-content">
+            <view 
+              wx:for="{{sceneRank}}" 
+              wx:key="id"
+              class="ranking-item"
+              data-scene="{{item}}"
+              bindtap="onSceneTap"
+            >
+              <view class="rank-number">{{index + 1}}</view>
+              <image class="rank-image" src="{{item.image || '/images/plants/lavender.jpg'}}" mode="aspectFill" />
+              <view class="rank-info">
+                <view class="rank-name">{{item.name}}</view>
+                <view class="rank-score">热度值：{{item.popularity}}</view>
+              </view>
+            </view>
+          </view>
+        </swiper-item>
+      </swiper>
+    </view>
+    
+    <!-- 新增：香型图书馆快速入口 -->
+    <view class="fragrance-library-entrance card shadow-sm fade-in">
+      <view class="entrance-header">
+        <text class="entrance-title">香型图书馆</text>
+        <text class="entrance-subtitle">探索更多香型</text>
+      </view>
+      <view class="entrance-content">
+        <view 
+          wx:for="{{featuredFragrances}}" 
+          wx:key="id"
+          class="featured-fragrance"
+          data-fragrance="{{item}}"
+          bindtap="onFragranceTap"
+        >
+          <image class="featured-image" src="{{item.image || '/images/plants/lavender.jpg'}}" mode="aspectFill" />
+          <view class="featured-info">
+            <text class="featured-name">{{item.name}}</text>
+            <text class="featured-category">{{item.category}}</text>
+            <view class="featured-stats">
+              <text class="stat-item">热度 {{item.popularity}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="entrance-action" bindtap="onGoToFragranceLibrary">
+        <text class="action-text">查看全部香型</text>
+        <text class="action-arrow">→</text>
+      </view>
+    </view>
+    
+    <!-- 社区帖子列表 -->
+    <scroll-view 
+      class="community-posts" 
+      scroll-y="true" 
+      bindscrolltolower="onLoadMore"
+      lower-threshold="100"
+      refresher-enabled="true"
+      refresher-triggered="{{refreshing}}"
+      refresher-background="#f5f5f5"
+      refresher-color="#6699ff"
+      bindrefresherrefresh="onPullDownRefresh"
+    >
+      <view wx:for="{{communityPosts}}" wx:key="id" class="post-item card shadow-sm fade-in">
+        <!-- 帖子头部 -->
+        <view class="post-header" bindtap="onUserTap" data-user-id="{{item.userId}}">
+          <image class="user-avatar" src="{{item.userAvatar || '/images/icons/user-default.png'}}" />
+          <view class="user-info">
+            <text class="user-name">{{item.userName}}</text>
+            <text class="create-time">{{item.createTime}}</text>
+          </view>
+        </view>
+        
+        <!-- 帖子内容 -->
+        <view class="post-content">{{item.content}}</view>
+        
+        <!-- 帖子图片 -->
+        <image wx:if="{{item.image}}" class="post-image" src="{{item.image || '/images/plants/lavender.jpg'}}" />
+        
+        <!-- 关联香型 -->
+        <view wx:if="{{item.fragrance}}" class="related-fragrance" bindtap="onFragranceTap" data-fragrance="{{item.fragrance}}">
+          <image class="fragrance-image" src="{{item.fragrance.image || '/images/plants/lavender.jpg'}}" />
+          <text class="fragrance-name">#{{item.fragrance.name}}</text>
+        </view>
+        
+        <!-- 帖子操作 -->
+        <view class="post-actions">
+          <view class="action-item {{item.isLiked ? 'liked' : ''}}" bindtap="onLikePost" data-index="{{index}}">
+            <text class="action-icon">{{item.isLiked ? '❤️' : '🤍'}}</text>
+            <text class="action-count">{{item.likeCount || item.likes || 0}}</text>
+          </view>
+          <view class="action-item" bindtap="onCommentPost" data-index="{{index}}">
+            <text class="action-icon">💬</text>
+            <text class="action-text">{{item.commentCount}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 加载更多指示器 -->
+      <view wx:if="{{loadingMore}}" class="loading-more">
+        <view class="loading-spinner"></view>
+        <text class="loading-text">加载中...</text>
+      </view>
+      
+      <!-- 没有更多数据提示 -->
+      <view wx:elif="{{!hasMore && communityPosts.length > 0}}" class="no-more">
+        <text class="no-more-text">没有更多帖子了</text>
+      </view>
+      
+      <!-- 空数据提示 -->
+      <view wx:elif="{{!isLoading && communityPosts.length === 0}}" class="empty-posts">
+        <text class="empty-text">还没有帖子，快来发布第一条吧！</text>
+      </view>
+    </scroll-view>
+  </view>
+  
+  <!-- 发布按钮 -->
+  <view class="publish-button" bindtap="onOpenPostModal">
+    <text class="publish-icon">+</text>
+  </view>
+  
+  <!-- 发布帖子弹窗 -->
+  <view wx:if="{{showPostModal}}" class="modal-overlay" bindtap="onClosePostModal"></view>
+  <view wx:if="{{showPostModal}}" class="post-modal card shadow-lg">
+    <view class="modal-header">
+      <text class="modal-title">发布帖子</text>
+      <text class="modal-close" bindtap="onClosePostModal">×</text>
+    </view>
+    
+    <view class="modal-content">
+      <!-- 用户信息 -->
+      <view class="user-info-row">
+        <image class="user-avatar" src="{{userInfo.avatar || '/images/icons/user-default.png'}}" />
+        <text class="user-name">{{userInfo.nickname}}</text>
+      </view>
+      
+      <!-- 帖子内容输入 -->
+      <textarea 
+        class="post-content-input"
+        placeholder="分享您的香薰使用体验..."
+        value="{{postContent}}"
+        bindinput="onPostInput"
+        maxlength="500"
+      />
+      
+      <!-- 图片选择 -->
+      <view class="image-selector">
+        <view class="selector-label">添加图片</view>
+        <view class="image-preview-container">
+          <!-- 已选择的图片 -->
+          <view 
+            wx:for="{{selectedImages}}" 
+            wx:key="index"
+            class="selected-image"
+          >
+            <image src="{{item || '/images/plants/lavender.jpg'}}" />
+            <text class="remove-image" bindtap="onRemoveImage" data-index="{{index}}">×</text>
+          </view>
+          <!-- 添加图片按钮 -->
+          <view wx:if="{{selectedImages.length < maxImages}}" class="add-image" bindtap="onSelectImage">
+            <text class="add-icon">+</text>
+            <text class="add-text">选择图片</text>
+          </view>
+        </view>
+        <view class="image-count">{{selectedImages.length}}/{{maxImages}}</view>
+      </view>
+      
+      <!-- 香型选择 -->
+      <view class="fragrance-selector">
+        <view class="selector-label">关联香型</view>
+        <view wx:if="{{selectedFragrance}}" class="selected-fragrance">
+          <image src="{{selectedFragrance.image || '/images/plants/lavender.jpg'}}" />
+          <text>{{selectedFragrance.name}}</text>
+          <text class="remove-fragrance" bindtap="onCancelFragrance">×</text>
+        </view>
+        <view wx:else class="fragrance-list">
+          <view 
+            wx:for="{{fragrances}}" 
+            wx:key="id"
+            class="fragrance-option"
+            data-fragrance-id="{{item.id}}"
+            bindtap="onSelectFragrance"
+          >
+            <image src="{{item.image || '/images/plants/lavender.jpg'}}" />
+            <text>{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 场景选择 -->
+      <view class="scene-selector">
+        <view class="selector-label">关联场景</view>
+        <view wx:if="{{selectedScene}}" class="selected-scene">
+          <image src="{{selectedScene.image || '/images/scenes/calm bedroom.jpg'}}" />
+          <text>{{selectedScene.name}}</text>
+          <text class="remove-scene" bindtap="onCancelScene">×</text>
+        </view>
+        <view wx:else class="scene-list">
+          <view 
+            wx:for="{{scenes}}" 
+            wx:key="id"
+            class="scene-option"
+            data-scene-id="{{item.id}}"
+            bindtap="onSelectScene"
+          >
+            <image src="{{item.image || '/images/scenes/calm bedroom.jpg'}}" />
+            <text>{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="modal-footer">
+      <button 
+        class="publish-btn btn btn-primary"
+        disabled="{{!postContent}}"
+        bindtap="onPublishPost"
+      >
+        发布
+      </button>
+    </view>
+  </view>
+</view>

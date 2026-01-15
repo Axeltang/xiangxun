@@ -1,0 +1,94 @@
+server:
+  port: 8090
+  servlet:
+    context-path: /api
+    # HTTP响应编码配置
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    name: xiangxun-backend
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:mysql://localhost:3306/xiangxun?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password:              //填入数据库密码
+  autoconfigure:
+    exclude:
+
+      - org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration
+
+  redis:
+    host: localhost
+    port: 6379
+    password: 
+    database: 0
+    enabled: true
+    timeout: 3000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1ms
+        max-idle: 8
+        min-idle: 0
+
+  mqtt:
+    host: tcp://localhost:1883 # EMQX服务器地址
+    username: admin
+    password: public
+    clientId: xiangxun-backend
+    topic:
+      device: device/+/command
+      status: device/+/status
+      notice: public/notice
+
+mybatis-plus:
+  mapper-locations: classpath:/mapper/*Mapper.xml
+  type-aliases-package: com.xiangxun.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deletedAt
+      logic-delete-value: '2000-01-01 00:00:00'
+      logic-not-delete-value: '0'
+    banner: false
+
+# JWT配置
+jwt:
+  secret: xiangxun_secret_key_2023
+  expiration: 86400000 # 24小时
+
+# 微信小程序配置
+wx:
+  appid: wxff07d4bb0478281f
+  secret: a606097b821830bb032410d8c39aa7c2
+
+# 智能引擎配置
+ai:
+  clustering:
+    enabled: true
+    execution-time: "0 0 2 * * ?" # 每日执行时间（标准cron表达式）
+    history-days: 30 # 历史数据天数
+    cluster-count: 5 # 聚类数量
+
+# 热度计算配置
+hot:
+  enabled: true
+  execution-interval: 3600000 # 每小时执行一次
+  weights:
+    fragrance:
+      usage-count: 0.4
+      avg-rating: 0.4
+      ugc-count: 0.2
+    scene:
+      usage-count: 0.6
+      avg-rating: 0.4
+

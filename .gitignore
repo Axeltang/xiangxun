@@ -1,0 +1,52 @@
+# 编译产物
+target/
+build/
+dist/
+
+# IDE相关
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# 依赖包
+node_modules/
+vendor/
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 日志文件
+logs/
+*.log
+
+# 临时文件
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# 数据库文件
+*.db
+*.sqlite
+
+# 测试报告
+coverage/
+.nyc_output/
+
+# 缓存文件
+.cache/
+.turbo/
+
+# 系统文件
+Thumbs.db
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db

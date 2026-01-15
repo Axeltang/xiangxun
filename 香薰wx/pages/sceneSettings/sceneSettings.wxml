@@ -1,0 +1,107 @@
+<!-- 香薰场景设置界面 -->
+<view class="scene-settings-container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-content">
+      <image class="back-icon" src="/images/icon-back.png" mode="aspectFit" bindtap="onBack"></image>
+      <text class="page-title">场景设置</text>
+      <view class="header-placeholder"></view>
+    </view>
+    <text class="page-subtitle">选择适合您的香薰场景模式</text>
+  </view>
+
+  <!-- 场景卡片列表 -->
+  <view class="scene-list">
+    <!-- 睡眠场景 -->
+    <view class="scene-card card card-hover fade-in" bindtap="onSceneSelect" data-scene="sleep">
+      <view class="scene-icon sleep">
+        <image class="icon" src="/images/icons/home.svg" mode="aspectFit"></image>
+      </view>
+      <view class="scene-info">
+        <text class="scene-title">睡眠场景</text>
+        <text class="scene-description">舒缓助眠，放松身心</text>
+      </view>
+      <image class="arrow-icon" src="/images/icons/arrow-right.svg" mode="aspectFit"></image>
+    </view>
+
+    <!-- 工作场景 -->
+    <view class="scene-card card card-hover fade-in" bindtap="onSceneSelect" data-scene="work">
+      <view class="scene-icon work">
+        <image class="icon" src="/images/icons/aroma.svg" mode="aspectFit"></image>
+      </view>
+      <view class="scene-info">
+        <text class="scene-title">工作场景</text>
+        <text class="scene-description">提升专注，高效工作</text>
+      </view>
+      <image class="arrow-icon" src="/images/icons/arrow-right.svg" mode="aspectFit"></image>
+    </view>
+
+    <!-- 瑜伽场景 -->
+    <view class="scene-card card card-hover fade-in" bindtap="onSceneSelect" data-scene="yoga">
+      <view class="scene-icon yoga">
+        <image class="icon" src="/images/icons/check.svg" mode="aspectFit"></image>
+      </view>
+      <view class="scene-info">
+        <text class="scene-title">瑜伽场景</text>
+        <text class="scene-description">平静心灵，冥想放松</text>
+      </view>
+      <image class="arrow-icon" src="/images/icons/arrow-right.svg" mode="aspectFit"></image>
+    </view>
+
+    <!-- 派对场景 -->
+    <view class="scene-card card card-hover fade-in" bindtap="onSceneSelect" data-scene="party">
+      <view class="scene-icon party">
+        <image class="icon" src="/images/icons/add.svg" mode="aspectFit"></image>
+      </view>
+      <view class="scene-info">
+        <text class="scene-title">派对场景</text>
+        <text class="scene-description">活力氛围，欢乐聚会</text>
+      </view>
+      <image class="arrow-icon" src="/images/icons/arrow-right.svg" mode="aspectFit"></image>
+    </view>
+
+    <!-- 阅读场景 -->
+    <view class="scene-card card card-hover fade-in" bindtap="onSceneSelect" data-scene="reading">
+      <view class="scene-icon reading">
+        <image class="icon" src="/images/icons/home.svg" mode="aspectFit"></image>
+      </view>
+      <view class="scene-info">
+        <text class="scene-title">阅读场景</text>
+        <text class="scene-description">沉浸阅读，提升专注</text>
+      </view>
+      <image class="arrow-icon" src="/images/icons/arrow-right.svg" mode="aspectFit"></image>
+    </view>
+
+    <!-- 自定义场景 -->
+    <view class="scene-card card card-hover fade-in" bindtap="onCustomScene">
+      <view class="scene-icon custom">
+        <image class="icon" src="/images/icons/add.svg" mode="aspectFit"></image>
+      </view>
+      <view class="scene-info">
+        <text class="scene-title">自定义场景</text>
+        <text class="scene-description">创建您自己的香薰组合</text>
+      </view>
+      <image class="arrow-icon" src="/images/icons/arrow-right.svg" mode="aspectFit"></image>
+    </view>
+  </view>
+
+  <!-- 当前场景信息 -->
+  <view class="current-scene card fade-in">
+    <view class="card-title">
+      <image class="card-icon" src="/images/icons/check.svg" mode="aspectFit"></image>
+      <text>当前场景</text>
+    </view>
+    <view class="scene-display">
+      <view class="scene-icon {{currentScene.icon}}">
+        <image class="icon" src="/images/icons/{{currentScene.icon || 'home'}}.svg" mode="aspectFit"></image>
+      </view>
+      <view class="scene-details">
+        <text class="scene-name">{{currentScene.name}}</text>
+        <text class="scene-status">{{currentScene.active ? '使用中' : '已暂停'}}</text>
+      </view>
+      <button class="status-btn {{currentScene.active ? 'btn-secondary' : 'btn-primary'}}" bindtap="onToggleScene">
+        <text>{{currentScene.active ? '暂停' : '启用'}}</text>
+      </button>
+    </view>
+  </view>
+</view>

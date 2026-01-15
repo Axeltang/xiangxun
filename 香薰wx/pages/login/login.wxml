@@ -1,0 +1,87 @@
+<!--login.wxml-->
+<scroll-view class="scrollarea" scroll-y style="height: 100vh;">
+  <view class="container">
+    <!-- 微信登录背景 -->
+    <view class="wechat-bg">
+      <view class="wechat-logo"></view>
+    </view>
+    
+    <!-- 应用信息 -->
+    <view class="app-info">
+      <view class="app-icon-placeholder"></view>
+      <text class="app-name">香薰设备管理</text>
+      <text class="app-desc">享受舒适生活</text>
+    </view>
+    
+    <!-- 用户信息区域 -->
+    <view class="userinfo">
+      <block wx:if="{{canIUseNicknameComp && !hasUserInfo}}">
+        <button class="avatar-wrapper" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+          <image class="avatar" src="{{userInfo.avatarUrl || defaultAvatarUrl}}"></image>
+        </button>
+        <view class="nickname-wrapper">
+          <text class="nickname-label">昵称</text>
+          <input type="text" class="nickname-input" placeholder="请输入昵称" bindinput="onInputChange" />
+        </view>
+      </block>
+      <block wx:elif="{{!hasUserInfo}}">
+        <button wx:if="{{canIUseGetUserProfile}}" class="profile-btn" bindtap="getUserProfile"> 获取头像昵称 </button>
+        <view wx:else> 请使用2.10.4及以上版本基础库 </view>
+      </block>
+      <block wx:else>
+        <image class="userinfo-avatar" src="{{userInfo.avatarUrl || defaultAvatarUrl}}" mode="cover"></image>
+        <text class="userinfo-nickname">{{userInfo.nickName || '未设置昵称'}}</text>
+      </block>
+    </view>
+    
+    <!-- 登录步骤指示器 -->
+    <view class="login-steps">
+      <view class="step {{currentStep >= 1 ? 'active' : ''}}">
+        <view class="step-number">1</view>
+        <text class="step-text">微信授权</text>
+      </view>
+      <view class="step-line {{currentStep >= 2 ? 'active' : ''}}"></view>
+      <view class="step {{currentStep >= 2 ? 'active' : ''}}">
+        <view class="step-number">2</view>
+        <text class="step-text">安全登录</text>
+      </view>
+      <view class="step-line {{currentStep >= 3 ? 'active' : ''}}"></view>
+      <view class="step {{currentStep >= 3 ? 'active' : ''}}">
+        <view class="step-number">3</view>
+        <text class="step-text">完成登录</text>
+      </view>
+    </view>
+    
+    <!-- 登录按钮 -->
+    <view class="login-section" wx:if="{{hasUserInfo}}">
+      <button 
+        class="wechat-login-btn" 
+        bindtap="processLogin"
+        data-user-info="{{userInfo}}"
+        loading="{{isLogging}}"
+        disabled="{{isLogging}}"
+      >
+        <text class="btn-text">确认登录</text>
+      </button>
+    </view>
+    <view class="login-section" wx:else>
+      <button 
+        wx:if="{{canIUseGetUserProfile}}"
+        class="wechat-login-btn" 
+        bindtap="getUserProfile"
+        loading="{{isLogging}}"
+        disabled="{{isLogging}}"
+      >
+        <text class="btn-text">微信快速登录</text>
+      </button>
+    </view>
+    
+    <!-- 协议信息 -->
+    <view class="agreement">
+      <text class="agreement-text">登录即表示同意</text>
+      <text class="link" bindtap="viewPrivacy">《隐私政策》</text>
+      <text class="agreement-text">和</text>
+      <text class="link" bindtap="viewTerms">《用户协议》</text>
+    </view>
+  </view>
+</scroll-view>

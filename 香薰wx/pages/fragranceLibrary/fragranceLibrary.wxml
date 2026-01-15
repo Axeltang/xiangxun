@@ -1,0 +1,227 @@
+<!-- fragranceLibrary.wxml -->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">香型图书馆</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 内容区域 -->
+  <view wx:else>
+    <!-- 分类选择 -->
+    <view class="category-container">
+      <scroll-view scroll-x="true" class="category-scroll">
+        <view 
+          wx:for="{{categories}}" 
+          wx:key="id"
+          class="category-item {{activeCategory === item.id ? 'active' : ''}}"
+          data-category="{{item.id}}"
+          bindtap="onCategoryChange"
+        >
+          {{item.name}}
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 排序和视图选择 -->
+    <view class="sort-view-container">
+      <view class="sort-container">
+        <view class="sort-label">排序：</view>
+        <view class="sort-options">
+          <view 
+            wx:for="{{sortOptions}}" 
+            wx:key="id"
+            class="sort-item {{activeSort === item.id ? 'active' : ''}}"
+            data-sort="{{item.id}}"
+            bindtap="onSortChange"
+          >
+            {{item.name}}
+          </view>
+        </view>
+      </view>
+      
+      <!-- 视图切换 -->
+      <view class="view-container">
+        <view class="view-label">视图：</view>
+        <view class="view-options">
+          <view 
+            wx:for="{{viewModes}}" 
+            wx:key="id"
+            class="view-item {{viewMode === item.id ? 'active' : ''}}"
+            data-view="{{item.id}}"
+            bindtap="onViewModeChange"
+          >
+            <text class="view-icon">{{item.icon}}</text>
+            <text class="view-text">{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 香型列表 -->
+    <view wx:if="{{fragrances.length === 0}}" class="empty-container">
+      <text class="empty-text">暂无香型</text>
+    </view>
+    
+    <!-- 网格视图 -->
+    <view wx:elif="{{viewMode === 'grid'}}" class="fragrance-grid">
+      <view 
+  wx:for="{{fragrances}}" 
+  wx:key="id"
+  class="fragrance-item grid-item"
+  data-fragrance="{{item}}"
+  bindtap="onFragranceTap"
+>
+  <!-- 香型图片 -->
+  <view class="fragrance-image-container">
+    <image 
+      class="fragrance-image"
+      src="{{item.image || '/images/plants/lavender.jpg'}}"
+      mode="aspectFill"
+    />
+    <view wx:if="{{item.isNew}}" class="new-badge">
+      <text class="badge-text">新品</text>
+    </view>
+    <view class="image-overlay"></view>
+  </view>
+  
+  <!-- 香型信息 -->
+  <view class="fragrance-info">
+    <view class="fragrance-name">{{item.name}}</view>
+    <view class="fragrance-description">{{item.description}}</view>
+    
+    <!-- 社区热度信息 -->
+    <view class="fragrance-popularity">
+      <view class="popularity-item">
+        <text class="popularity-label">热度值：</text>
+        <text class="popularity-value">{{item.popularity}}</text>
+      </view>
+      <view class="popularity-item">
+        <text class="popularity-label">好评率：</text>
+        <text class="popularity-value">{{item.rating}}%</text>
+      </view>
+    </view>
+    
+    <!-- 查看详情按钮 -->
+    <view class="view-detail-btn">
+      <text class="btn-text">查看详情</text>
+      <view class="btn-arrow">→</view>
+    </view>
+          
+          <!-- 新增：社区互动信息 -->
+          <view class="community-info">
+            <view class="community-stats">
+              <text class="community-label">社区讨论</text>
+              <text class="community-value">{{item.communityPosts}}</text>
+            </view>
+            <view class="community-rating" wx:if="{{item.communityRating > 0}}">
+              <text class="rating-label">社区评分</text>
+              <text class="rating-value">{{item.communityRating}}</text>
+            </view>
+          </view>
+          
+          <!-- 新增：热门评论预览 -->
+          <view class="top-comment" wx:if="{{item.topComment}}">
+            <text class="comment-preview">{{item.topComment}}</text>
+          </view>
+          
+          <!-- 新增：相关话题标签 -->
+          <view class="related-topics" wx:if="{{item.relatedTopics.length > 0}}">
+            <view 
+              wx:for="{{item.relatedTopics}}" 
+              wx:key="*this" 
+              wx:for-item="topic"
+              class="topic-tag"
+              data-topic="{{topic}}"
+              bindtap="onTopicTap"
+            >
+              #{{topic}}
+            </view>
+          </view>
+          
+          <!-- 新增：社区讨论按钮 -->
+          <view class="community-action">
+            <button 
+              class="community-btn" 
+              size="mini" 
+              data-fragrance="{{item}}"
+              bindtap="onCommunityDiscussion"
+            >
+              查看讨论
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 列表视图 -->
+    <view wx:else class="fragrance-list">
+      <view 
+        wx:for="{{fragrances}}" 
+        wx:key="id"
+        class="fragrance-item list-item"
+        data-fragrance="{{item}}"
+        bindtap="onFragranceTap"
+      >
+        <!-- 香型图片 -->
+        <view class="fragrance-image-container list-image-container">
+          <image 
+            class="fragrance-image list-image"
+            src="{{item.image || '/images/plants/lavender.jpg'}}"
+            mode="aspectFill"
+          />
+          <view wx:if="{{item.isNew}}" class="new-badge">新品</view>
+        </view>
+        
+        <!-- 香型信息 -->
+        <view class="fragrance-info list-info">
+          <view class="list-header">
+            <view class="fragrance-name list-name">{{item.name}}</view>
+            <view class="fragrance-category list-category">{{item.categoryName}}</view>
+          </view>
+          <view class="fragrance-description list-description">{{item.description}}</view>
+          
+          <!-- 社区热度信息 -->
+          <view class="fragrance-popularity list-popularity">
+            <view class="popularity-item">
+              <text class="popularity-label">热度值：</text>
+              <text class="popularity-value">{{item.popularity}}</text>
+            </view>
+            <view class="popularity-item">
+              <text class="popularity-label">好评率：</text>
+              <text class="popularity-value">{{item.rating}}%</text>
+            </view>
+            <view class="popularity-item">
+              <text class="popularity-label">用户讨论：</text>
+              <text class="popularity-value">{{item.communityPosts || 0}}</text>
+            </view>
+          </view>
+          
+          <!-- 新增：热门评论预览 -->
+          <view class="top-comment list-comment" wx:if="{{item.topComment}}">
+            <text class="comment-preview">{{item.topComment}}</text>
+          </view>
+          
+          <!-- 新增：相关话题标签 -->
+          <view class="related-topics list-topics" wx:if="{{item.relatedTopics.length > 0}}">
+            <view 
+              wx:for="{{item.relatedTopics}}" 
+              wx:key="*this" 
+              wx:for-item="topic"
+              class="topic-tag"
+              data-topic="{{topic}}"
+              bindtap="onTopicTap"
+            >
+              #{{topic}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

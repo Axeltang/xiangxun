@@ -1,0 +1,246 @@
+<!-- 香薰设备控制面板 -->
+<view class="device-control-container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-content">
+      <image class="back-icon" src="/images/icon-back.png" mode="aspectFit" bindtap="onBack"></image>
+      <text class="page-title">设备控制</text>
+      <view class="header-placeholder"></view>
+    </view>
+    <text class="page-subtitle">精确控制您的香薰设备</text>
+  </view>
+
+  <!-- 设备状态卡片 -->
+  <view class="device-status-card card card-hover fade-in">
+    <view class="card-content">
+      <view class="device-info">
+        <view class="device-image-container">
+          <image class="device-image" src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=200&h=200&fit=crop" mode="aspectFit"></image>
+          <!-- 设备连接状态图标 -->
+          <view class="device-connection-status">
+            <view class="connection-indicator {{deviceInfo.status === 'online' ? 'online' : 'offline'}}">
+              <image 
+                wx:if="{{deviceInfo.status === 'online'}}" 
+                class="connection-icon" 
+                src="/images/icons/wifi-connected.svg" 
+                mode="aspectFit"
+              ></image>
+              <image 
+                wx:else 
+                class="connection-icon" 
+                src="/images/icons/wifi-disconnected.svg" 
+                mode="aspectFit"
+              ></image>
+            </view>
+          </view>
+        </view>
+        <view class="device-details">
+          <text class="device-name">{{deviceInfo.name}}</text>
+          <text class="device-sn">设备ID: {{deviceInfo.id}}</text>
+          <view class="device-status">
+            <view class="status-indicator {{deviceInfo.status === 'online' ? 'online' : 'offline'}}"></view>
+            <text class="status-text">{{deviceInfo.status === 'online' ? '已连接' : '已断开'}}</text>
+          </view>
+          <view class="last-update" wx:if="{{lastUpdateTime}}">
+            <text class="update-time">最后更新: {{lastUpdateTime}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 电源控制卡片 -->
+  <view class="control-card card card-hover fade-in">
+    <view class="card-title">
+      <image class="card-icon" src="/images/icons/home.svg" mode="aspectFit"></image>
+      <text>电源控制</text>
+    </view>
+    <view class="card-content">
+      <view class="power-control">
+        <view class="control-info">
+          <text class="control-label">电源开关</text>
+          <text class="control-status {{isOn ? 'on' : 'off'}}">{{isOn ? '开启' : '关闭'}}</text>
+        </view>
+        <switch class="power-switch" checked="{{isOn}}" bindchange="onPowerToggle" color="#4a90e2"></switch>
+      </view>
+    </view>
+  </view>
+
+  <!-- 香氛控制卡片 -->
+  <view class="control-card card card-hover fade-in">
+    <view class="card-title">
+      <image class="card-icon" src="/images/icons/aroma.svg" mode="aspectFit"></image>
+      <text>香氛控制</text>
+    </view>
+    <view class="card-content">
+      <!-- 喷头1 -->
+      <view class="pump-control">
+        <view class="control-header">
+          <text class="control-title">喷头1</text>
+          <text class="control-value">{{intensity1}}%</text>
+        </view>
+        <slider 
+          class="intensity-slider" 
+          min="0" 
+          max="100" 
+          value="{{intensity1}}" 
+          bindchange="onIntensityChange1"
+          activeColor="#4a90e2"
+          block-size="28"
+        />
+      </view>
+      
+      <!-- 喷头2 -->
+      <view class="pump-control">
+        <view class="control-header">
+          <text class="control-title">喷头2</text>
+          <text class="control-value">{{intensity2}}%</text>
+        </view>
+        <slider 
+          class="intensity-slider" 
+          min="0" 
+          max="100" 
+          value="{{intensity2}}" 
+          bindchange="onIntensityChange2"
+          activeColor="#50e3c2"
+          block-size="28"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 灯光控制卡片 -->
+  <view class="control-card card card-hover fade-in">
+    <view class="card-title">
+      <image class="card-icon" src="/images/icons/light.svg" mode="aspectFit"></image>
+      <text>灯光控制</text>
+    </view>
+    <view class="card-content">
+      <!-- 颜色选择 -->
+      <view class="light-control">
+        <view class="color-picker-container">
+          <text class="color-picker-label">灯光颜色</text>
+          <view class="color-picker">
+            <view 
+              class="color-option {{lightColor === '#ffffff' ? 'active' : ''}}" 
+              data-color="#ffffff" 
+              bindtap="onLightColorTap"
+              style="background-color: #ffffff;"
+            ></view>
+            <view 
+              class="color-option {{lightColor === '#ffd700' ? 'active' : ''}}" 
+              data-color="#ffd700" 
+              bindtap="onLightColorTap"
+              style="background-color: #ffd700;"
+            ></view>
+            <view 
+              class="color-option {{lightColor === '#4fc3f7' ? 'active' : ''}}" 
+              data-color="#4fc3f7" 
+              bindtap="onLightColorTap"
+              style="background-color: #4fc3f7;"
+            ></view>
+            <view 
+              class="color-option {{lightColor === '#9c27b0' ? 'active' : ''}}" 
+              data-color="#9c27b0" 
+              bindtap="onLightColorTap"
+              style="background-color: #9c27b0;"
+            ></view>
+            <view 
+              class="color-option {{lightColor === '#2196f3' ? 'active' : ''}}" 
+              data-color="#2196f3" 
+              bindtap="onLightColorTap"
+              style="background-color: #2196f3;"
+            ></view>
+            <view 
+              class="color-option {{lightColor === '#4caf50' ? 'active' : ''}}" 
+              data-color="#4caf50" 
+              bindtap="onLightColorTap"
+              style="background-color: #4caf50;"
+            ></view>
+            <view 
+              class="color-option {{lightColor === '#f44336' ? 'active' : ''}}" 
+              data-color="#f44336" 
+              bindtap="onLightColorTap"
+              style="background-color: #f44336;"
+            ></view>
+            <view 
+              class="color-option {{lightColor === '#ff9800' ? 'active' : ''}}" 
+              data-color="#ff9800" 
+              bindtap="onLightColorTap"
+              style="background-color: #ff9800;"
+            ></view>
+          </view>
+          <view class="color-hex">当前颜色: {{lightColor}}</view>
+        </view>
+      </view>
+      
+      <!-- 亮度调节 -->
+      <view class="light-control">
+        <view class="control-header">
+          <text class="control-title">灯光亮度</text>
+          <text class="control-value">{{lightBrightness}}%</text>
+        </view>
+        <slider 
+          class="brightness-slider" 
+          min="0" 
+          max="100" 
+          value="{{lightBrightness}}" 
+          bindchange="onLightBrightnessChange"
+          activeColor="#ffc107"
+          block-size="28"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 定时控制卡片 -->
+  <view class="control-card card card-hover fade-in">
+    <view class="card-title">
+      <image class="card-icon" src="/images/icons/check.svg" mode="aspectFit"></image>
+      <text>定时控制</text>
+    </view>
+    <view class="card-content">
+      <view class="timer-control">
+        <text class="timer-label">工作时间</text>
+        <view class="timer-selector">
+          <picker 
+            mode="time" 
+            value="{{workTime}}" 
+            bindchange="onWorkTimeChange"
+            class="time-picker"
+          >
+            <text class="time-value">{{workTime}}</text>
+            <image class="picker-icon" src="/images/icons/arrow-down.svg" mode="aspectFit"></image>
+          </picker>
+        </view>
+      </view>
+      
+      <view class="timer-control">
+        <text class="timer-label">停止时间</text>
+        <view class="timer-selector">
+          <picker 
+            mode="time" 
+            value="{{stopTime}}" 
+            bindchange="onStopTimeChange"
+            class="time-picker"
+          >
+            <text class="time-value">{{stopTime}}</text>
+            <image class="picker-icon" src="/images/icons/arrow-down.svg" mode="aspectFit"></image>
+          </picker>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷操作按钮 -->
+  <view class="quick-actions">
+    <button class="action-btn btn-primary" bindtap="onReset">
+      <image class="action-icon" src="/images/icons/add.svg" mode="aspectFit"></image>
+      <text>重置设置</text>
+    </button>
+    <button class="action-btn btn-primary" bindtap="onSave">
+      <image class="action-icon" src="/images/icons/check.svg" mode="aspectFit"></image>
+      <text>保存设置</text>
+    </button>
+  </view>
+</view>

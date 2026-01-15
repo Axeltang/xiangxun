@@ -1,0 +1,125 @@
+<!-- 添加设备页面 - 香薰设备绑定 -->
+<view class="add-device-container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-content">
+      <image class="back-icon" src="/images/icon-back.png" mode="aspectFit" bindtap="onBack"></image>
+      <text class="page-title">添加设备</text>
+      <view class="header-placeholder"></view>
+    </view>
+    <text class="page-subtitle">通过设备ID或二维码扫描添加您的香薰设备</text>
+  </view>
+
+  <!-- 主要内容区域 -->
+  <view class="main-content">
+    <!-- 设备ID输入区域 -->
+    <view class="input-section card-hover fade-in">
+      <view class="section-header">
+        <image class="section-icon" src="/images/icon-id.png" mode="aspectFit"></image>
+        <text class="section-title">设备ID</text>
+      </view>
+      <view class="input-container">
+        <view class="input-wrapper">
+          <image class="input-icon" src="/images/icon-keyboard.png" mode="aspectFit"></image>
+          <input 
+            class="device-id-input" 
+            placeholder="请输入设备ID..." 
+            value="{{deviceId}}" 
+            bindinput="onDeviceIdInput"
+            maxlength="32"
+          />
+          <button class="clear-input-btn" wx:if="{{deviceId}}" bindtap="clearInput">
+            <image class="clear-icon" src="/images/icon-clear.png" mode="aspectFit"></image>
+          </button>
+        </view>
+        <button class="scan-qr-btn btn-primary" bindtap="scanQRCode">
+          <image class="scan-icon" src="/images/icon-qr.png" mode="aspectFit"></image>
+          <text class="scan-text">扫描二维码</text>
+        </button>
+      </view>
+    </view>
+
+    <!-- 扫描结果展示 -->
+    <view class="scan-result-section card-hover fade-in" wx:if="{{scanResult}}">
+      <view class="result-header">
+        <image class="result-icon" src="/images/icon-success.png" mode="aspectFit"></image>
+        <text class="result-title">扫描成功</text>
+      </view>
+      <view class="result-content">
+        <text class="result-label">设备ID:</text>
+        <text class="result-value">{{scanResult}}</text>
+        <button class="copy-result-btn" bindtap="copyResult">
+          <image class="copy-icon" src="/images/icon-copy.png" mode="aspectFit"></image>
+          复制
+        </button>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-section fade-in">
+      <button 
+        class="bind-device-btn btn-primary" 
+        bindtap="bindDevice"
+        loading="{{isLoading}}"
+        disabled="{{isLoading || !deviceId}}"
+      >
+        <image class="bind-icon" src="/images/icon-bind.png" mode="aspectFit"></image>
+        <text class="bind-text">{{isLoading ? '绑定中...' : '绑定设备'}}</text>
+      </button>
+      
+      <button 
+        class="unbind-device-btn btn-outline" 
+        bindtap="unbindDevice"
+        loading="{{isLoading}}"
+        disabled="{{isLoading}}"
+      >
+        <image class="unbind-icon" src="/images/icon-unbind.png" mode="aspectFit"></image>
+        <text class="unbind-text">{{isLoading ? '解绑中...' : '解绑设备'}}</text>
+      </button>
+    </view>
+
+    <!-- 使用说明 -->
+    <view class="guide-section card-hover fade-in">
+      <view class="guide-header">
+        <image class="guide-icon" src="/images/icon-guide.png" mode="aspectFit"></image>
+        <text class="guide-title">添加设备指南</text>
+      </view>
+      <view class="guide-steps">
+        <view class="guide-step">
+          <view class="step-number">1</view>
+          <text class="step-text">确保设备已接通电源并处于联网状态</text>
+        </view>
+        <view class="guide-step">
+          <view class="step-number">2</view>
+          <text class="step-text">输入设备ID或扫描设备二维码</text>
+        </view>
+        <view class="guide-step">
+          <view class="step-number">3</view>
+          <text class="step-text">点击绑定设备按钮完成绑定</text>
+        </view>
+        <view class="guide-step">
+          <view class="step-number">4</view>
+          <text class="step-text">绑定成功后可在设备列表中查看</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 常见问题 -->
+    <view class="faq-section card-hover fade-in">
+      <view class="faq-header">
+        <image class="faq-icon" src="/images/icon-help.png" mode="aspectFit"></image>
+        <text class="faq-title">常见问题</text>
+      </view>
+      <view class="faq-items">
+        <view class="faq-item">
+          <text class="faq-question">Q: 设备ID在哪里可以找到？</text>
+          <text class="faq-answer">A: 设备ID通常位于设备底部标签或包装盒上</text>
+        </view>
+        <view class="faq-item">
+          <text class="faq-question">Q: 扫描二维码失败怎么办？</text>
+          <text class="faq-answer">A: 请检查摄像头权限，或手动输入设备ID</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

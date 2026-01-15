@@ -1,0 +1,264 @@
+/* 香薰场景设置界面样式 */
+@import '../../styles/theme.wxss';
+
+.scene-settings-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  padding: 0 24rpx;
+  box-sizing: border-box;
+}
+
+/* 页面头部 */
+.page-header {
+  padding: 40rpx 0 24rpx;
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.back-icon {
+  width: 48rpx;
+  height: 48rpx;
+  padding: 8rpx;
+  border-radius: var(--border-radius-full);
+  transition: var(--transition);
+}
+
+.back-icon:active {
+  background-color: var(--bg-tertiary);
+}
+
+.page-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.5rpx;
+}
+
+.header-placeholder {
+  width: 48rpx;
+}
+
+.page-subtitle {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* 场景卡片列表 */
+.scene-list {
+  margin: 32rpx 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+/* 场景卡片 */
+.scene-card {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 32rpx;
+  transition: var(--transition);
+}
+
+.scene-card:active {
+  transform: translateX(8rpx);
+}
+
+/* 场景图标 */
+.scene-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: var(--border-radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+}
+
+.scene-icon.sleep {
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+}
+
+.scene-icon.work {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.scene-icon.yoga {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.scene-icon.party {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.scene-icon.reading {
+  background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+}
+
+.scene-icon.custom {
+  background: linear-gradient(135deg, #4a90e2 0%, #50e3c2 100%);
+}
+
+.scene-card:active .scene-icon {
+  transform: scale(1.1);
+}
+
+.scene-icon .icon {
+  width: 48rpx;
+  height: 48rpx;
+  filter: brightness(0) invert(1);
+}
+
+/* 场景信息 */
+.scene-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.scene-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.scene-description {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 箭头图标 */
+.arrow-icon {
+  width: 32rpx;
+  height: 32rpx;
+  color: var(--text-light);
+}
+
+/* 当前场景卡片 */
+.current-scene {
+  margin: 32rpx 0 64rpx;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 24rpx;
+}
+
+.card-icon {
+  width: 40rpx;
+  height: 40rpx;
+  color: var(--primary-color);
+}
+
+/* 场景显示 */
+.scene-display {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 24rpx;
+  background-color: var(--bg-tertiary);
+  border-radius: var(--border-radius-lg);
+}
+
+.scene-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.scene-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.scene-status {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: var(--success-color);
+  display: block;
+}
+
+/* 状态按钮 */
+.status-btn {
+  padding: 16rpx 32rpx;
+  border-radius: var(--border-radius-md);
+  font-size: 24rpx;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-secondary {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 2rpx solid var(--border-color);
+}
+
+.btn-secondary:active {
+  background-color: var(--bg-tertiary);
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 延迟动画 */
+.scene-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.scene-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.scene-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.scene-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.scene-card:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+.scene-card:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+.current-scene {
+  animation-delay: 0.7s;
+}

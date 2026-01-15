@@ -1,0 +1,956 @@
+/* fragranceLibrary.wxss */
+:root {
+  --primary-color: #4a90e2;
+  --secondary-color: #6c757d;
+  --success-color: #28a745;
+  --danger-color: #dc3545;
+  --warning-color: #ffc107;
+  --info-color: #17a2b8;
+  --light-color: #f8f9fa;
+  --dark-color: #343a40;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-gradient: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --border-color: #dee2e6;
+  --border-radius-sm: 8rpx;
+  --border-radius-md: 16rpx;
+  --border-radius-lg: 24rpx;
+  --border-radius-xl: 32rpx;
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+}
+
+.container {
+  padding: 0;
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 页面标题 */
+.page-header {
+  padding: 10rpx 12rpx;
+  margin-bottom: 10rpx;
+}
+
+.page-title {
+  font-size: 34rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: 0.3rpx;
+}
+
+/* 加载状态 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 70rpx 0;
+  background-color: var(--bg-secondary);
+  border-radius: var(--border-radius-md);
+  margin: 0 16rpx;
+  border: 1rpx solid var(--border-color);
+}
+
+.loading-spinner {
+  width: 65rpx;
+  height: 65rpx;
+  border: 5rpx solid var(--bg-tertiary);
+  border-top: 5rpx solid var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1.2s linear infinite;
+}
+
+.loading-text {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  letter-spacing: 0.3rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 分类选择 */
+.category-container {
+  margin-bottom: 10rpx;
+}
+
+.category-scroll {
+  white-space: nowrap;
+  background-color: var(--bg-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 4rpx;
+  border: 1rpx solid var(--border-color);
+}
+
+.category-item {
+  display: inline-block;
+  padding: 8rpx 24rpx;
+  margin: 0 5rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  border-radius: 18rpx;
+  transition: all 0.2s;
+  letter-spacing: 0.3rpx;
+}
+
+.category-item:first-child {
+  margin-left: 8rpx;
+}
+
+.category-item:last-child {
+  margin-right: 8rpx;
+}
+
+.category-item.active {
+  background-color: var(--primary-color);
+  color: white;
+  font-weight: 500;
+}
+
+/* 排序和视图选择容器 */
+.sort-view-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+  padding: 12rpx 16rpx;
+  margin: 0 16rpx 16rpx;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: var(--border-radius-lg);
+  backdrop-filter: blur(10rpx);
+}
+
+/* 排序选择 */
+.sort-container {
+  display: flex;
+  align-items: center;
+}
+
+.sort-label {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  margin-right: 12rpx;
+}
+
+.sort-options {
+  display: flex;
+  gap: 16rpx;
+}
+
+.sort-item {
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+  padding: 6rpx 14rpx;
+  border-radius: 16rpx;
+  transition: all 0.2s;
+  border: 1rpx solid transparent;
+}
+
+.sort-item.active {
+  color: var(--primary-color);
+  background-color: rgba(74, 144, 226, 0.1);
+  border-color: var(--primary-color);
+}
+
+/* 视图切换 */
+.view-container {
+  display: flex;
+  align-items: center;
+}
+
+.view-label {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  margin-right: 12rpx;
+}
+
+.view-options {
+  display: flex;
+  gap: 8rpx;
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 6rpx;
+  border-radius: 20rpx;
+  border: 1rpx solid var(--border-color);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.view-item {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  font-size: 24rpx;
+  color: var(--text-tertiary);
+  padding: 12rpx 24rpx;
+  border-radius: 18rpx;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.view-item.active {
+  color: white;
+  background-color: var(--primary-color);
+}
+
+.view-icon {
+  font-size: 28rpx;
+}
+
+.view-text {
+  font-size: 22rpx;
+}
+
+/* 香型网格视图 */
+.fragrance-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12rpx;
+  padding: 12rpx;
+}
+
+.fragrance-item.grid-item {
+  width: 100%;
+  background: linear-gradient(145deg, #ffffff, #f5f5f5);
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 6rpx 18rpx rgba(0, 0, 0, 0.06), 0 2rpx 4rpx rgba(0, 0, 0, 0.04);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-bottom: 0;
+  border: 1rpx solid rgba(0, 0, 0, 0.05);
+}
+
+.fragrance-item.grid-item:active {
+  transform: translateY(-8rpx);
+  box-shadow: 0 16rpx 40rpx rgba(0, 0, 0, 0.12), 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+  border-color: var(--primary-color);
+}
+
+.fragrance-image-container {
+  position: relative;
+  width: 100%;
+  height: 240rpx;
+  overflow: hidden;
+  border-radius: 20rpx 20rpx 0 0;
+  background: linear-gradient(135deg, #f0f4f8, #e2e8f0);
+}
+
+.fragrance-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fragrance-item.grid-item:active .fragrance-image {
+  transform: scale(1.1);
+}
+
+.new-badge {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  background: linear-gradient(135deg, var(--primary-color), #3a86ff);
+  color: white;
+  font-size: 20rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-weight: 600;
+  box-shadow: 0 4rpx 12rpx rgba(74, 144, 226, 0.3);
+}
+
+.fragrance-info {
+  padding: 18rpx;
+  background: white;
+  border-radius: 0 0 20rpx 20rpx;
+}
+
+.fragrance-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0.5rpx;
+}
+
+.fragrance-description {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 16rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.fragrance-popularity {
+  display: flex;
+  justify-content: space-around;
+  font-size: 20rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx solid rgba(0, 0, 0, 0.05);
+}
+
+.popularity-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  padding: 8rpx;
+  border-radius: 12rpx;
+  transition: all 0.3s ease;
+}
+
+.fragrance-item.grid-item:active .popularity-item {
+  background: rgba(74, 144, 226, 0.05);
+}
+
+.popularity-label {
+  color: var(--text-secondary);
+  margin-bottom: 6rpx;
+  font-size: 20rpx;
+  opacity: 0.8;
+}
+
+.popularity-value {
+  color: var(--primary-color);
+  font-weight: 700;
+  font-size: 26rpx;
+  background: linear-gradient(135deg, var(--primary-color), #3a86ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 查看详情按钮 */
+.view-detail-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16rpx;
+  padding: 12rpx 16rpx;
+  background: linear-gradient(135deg, var(--primary-color), #3a86ff);
+  border-radius: 14rpx;
+  color: white;
+  font-size: 24rpx;
+  font-weight: 600;
+  box-shadow: 0 4rpx 16rpx rgba(74, 144, 226, 0.25);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fragrance-item.grid-item:active .view-detail-btn {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 14rpx rgba(74, 144, 226, 0.2);
+  background: linear-gradient(135deg, #3a86ff, var(--primary-color));
+}
+
+.btn-text {
+  color: white;
+  font-weight: 600;
+  letter-spacing: 0.5rpx;
+}
+
+.btn-arrow {
+  font-size: 28rpx;
+  font-weight: 700;
+  transition: transform 0.3s ease;
+}
+
+.fragrance-item.grid-item:active .btn-arrow {
+  transform: translateX(4rpx);
+}
+/* 图片叠加层效果 */
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.05) 100%);
+  pointer-events: none;
+}
+
+.badge-text {
+  display: inline-block;
+  transform: scale(1);
+  transition: transform 0.3s ease;
+}
+
+.fragrance-item.grid-item:active .badge-text {
+  transform: scale(1.1);
+}
+
+/* 新增：社区互动信息样式 */
+.community-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx solid rgba(0, 0, 0, 0.05);
+}
+
+.community-stats, .community-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.community-label, .rating-label {
+  font-size: 20rpx;
+  color: var(--text-secondary);
+  margin-bottom: 4rpx;
+}
+
+.community-value, .rating-value {
+  font-size: 24rpx;
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+/* 新增：热门评论预览样式 */
+.top-comment {
+  margin-top: 12rpx;
+  padding: 10rpx;
+  background-color: var(--bg-tertiary);
+  border-radius: var(--border-radius-sm);
+  border-left: 3rpx solid var(--primary-color);
+}
+
+.comment-preview {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* 新增：相关话题标签样式 */
+.related-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 12rpx;
+}
+
+.topic-tag {
+  font-size: 20rpx;
+  color: var(--primary-color);
+  background-color: rgba(74, 144, 226, 0.1);
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+  border: 1rpx solid var(--primary-color);
+}
+
+/* 新增：社区讨论按钮样式 */
+.community-action {
+  margin-top: 16rpx;
+  display: flex;
+  justify-content: center;
+}
+
+.community-btn {
+  background-color: var(--primary-color);
+  color: white;
+  font-size: 24rpx;
+  border-radius: 30rpx;
+  padding: 0 30rpx;
+  line-height: 60rpx;
+  height: 60rpx;
+}
+
+/* 香型列表视图 */
+.fragrance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.fragrance-item.list-item {
+  display: flex;
+  background-color: var(--bg-secondary);
+  border-radius: var(--border-radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  margin-bottom: 16rpx;
+}
+
+.fragrance-item.list-item:active {
+  transform: translateY(-2rpx);
+  box-shadow: var(--shadow-lg);
+}
+
+/* 列表视图中的社区元素样式 */
+.list-image-container {
+  width: 180rpx;
+  height: 180rpx;
+  flex-shrink: 0;
+}
+
+.list-image {
+  width: 100%;
+  height: 100%;
+}
+
+.list-info {
+  flex: 1;
+  padding: 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.list-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  flex: 1;
+}
+
+.list-category {
+  font-size: 22rpx;
+  color: var(--primary-color);
+  background-color: rgba(74, 144, 226, 0.1);
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+  margin-left: 12rpx;
+}
+
+.list-description {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-bottom: 12rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.list-popularity {
+  margin-top: auto;
+}
+
+.list-comment {
+  margin-top: 8rpx;
+}
+
+.list-topics {
+  margin-top: 8rpx;
+}
+
+.list-image-container {
+  width: 160rpx;
+  height: 160rpx;
+  flex-shrink: 0;
+}
+
+.list-image {
+  width: 100%;
+  height: 100%;
+}
+
+.list-info {
+  flex: 1;
+  padding: 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.list-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list-category {
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+  margin-left: 12rpx;
+}
+
+.list-description {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-bottom: 12rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.list-popularity {
+  display: flex;
+  justify-content: space-between;
+  font-size: 20rpx;
+}
+
+/* 香型网格 */
+.fragrance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10rpx;
+  padding: 10rpx;
+}
+
+/* 响应式布局 */
+/* 大屏设备（如iPad） */
+@media (min-width: 768px) {
+  .fragrance-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20rpx;
+    padding: 0 16rpx;
+  }
+  
+  .container {
+    padding: 30rpx;
+  }
+  
+  .fragrance-item {
+    border-radius: 20rpx;
+  }
+  
+  .fragrance-image-container {
+    height: 250rpx;
+  }
+  
+  .fragrance-name {
+    font-size: 30rpx;
+  }
+  
+  .fragrance-description {
+    font-size: 24rpx;
+  }
+  
+  .popularity-item {
+    font-size: 22rpx;
+  }
+}
+
+/* 小屏设备 */
+@media (max-width: 375px) {
+  .fragrance-grid {
+    grid-template-columns: 1fr;
+    gap: 16rpx;
+    padding: 0 12rpx;
+  }
+  
+  .container {
+    padding: 12rpx;
+  }
+  
+  .category-item {
+    padding: 6rpx 20rpx;
+    margin: 0 4rpx;
+    font-size: 22rpx;
+  }
+  
+  .sort-view-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12rpx;
+    padding: 0 8rpx;
+  }
+  
+  .view-container {
+    align-self: stretch;
+  }
+  
+  .view-options {
+    flex: 1;
+    justify-content: space-around;
+  }
+  
+  .list-item {
+    flex-direction: column;
+    gap: 12rpx;
+    padding: 12rpx;
+  }
+  
+  .list-image-container {
+    width: 100%;
+    height: 200rpx;
+  }
+  
+  .list-name {
+    font-size: 28rpx;
+  }
+  
+  .list-description {
+    font-size: 22rpx;
+  }
+  
+  .list-popularity {
+    flex-direction: column;
+    gap: 8rpx;
+    font-size: 20rpx;
+  }
+}
+
+/* 香型项 */
+.fragrance-item {
+  background-color: var(--bg-primary);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  transition: transform 0.2s;
+  border: 1rpx solid var(--border-color);
+}
+
+.fragrance-item:active {
+  transform: translateY(-1rpx);
+}
+
+/* 香型图片 */
+.fragrance-image-container {
+  position: relative;
+  width: 100%;
+  height: 210rpx;
+  background-color: var(--bg-secondary);
+}
+
+.fragrance-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.new-badge {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  background-color: var(--danger-color);
+  color: #fff;
+  font-size: 17rpx;
+  padding: 2rpx 9rpx;
+  border-radius: 11rpx;
+  letter-spacing: 0.3rpx;
+}
+
+/* 香型信息 */
+.fragrance-info {
+  padding: 14rpx;
+}
+
+.fragrance-name {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 5rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0.3rpx;
+}
+
+.fragrance-description {
+  font-size: 21rpx;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  margin-bottom: 10rpx;
+}
+
+/* 社区热度 */
+.fragrance-popularity {
+  display: flex;
+  justify-content: space-between;
+  font-size: 19rpx;
+  gap: 12rpx;
+}
+
+.popularity-item {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  animation: fadeInUp 0.5s ease-out;
+  animation-fill-mode: both;
+}
+
+.popularity-item:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.popularity-item:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.popularity-item:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.popularity-label {
+  color: var(--text-tertiary);
+  font-size: 19rpx;
+}
+
+.popularity-value {
+  color: var(--primary-color);
+  font-weight: 600;
+  font-size: 20rpx;
+  animation: pulse 1.5s infinite;
+}
+
+/* 热度值动画 */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 渐入动画 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 列表视图 */
+.fragrance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+  padding: 0 8rpx;
+}
+
+/* 列表项样式 */
+.list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  padding: 14rpx;
+  background-color: var(--bg-primary);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  transition: all 0.2s;
+  border: 1rpx solid var(--border-color);
+}
+
+.list-item:active {
+  background-color: var(--bg-secondary);
+}
+
+/* 列表项图片 */
+.list-image-container {
+  width: 140rpx;
+  height: 140rpx;
+  flex-shrink: 0;
+}
+
+.list-image {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--border-radius-sm);
+}
+
+/* 列表项信息 */
+.list-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+/* 列表项头部 */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10rpx;
+}
+
+/* 列表项名称 */
+.list-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+/* 列表项分类 */
+.list-category {
+  font-size: 22rpx;
+  color: var(--primary-color);
+  background-color: rgba(74, 144, 226, 0.1);
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+  border: 1rpx solid var(--primary-color);
+  flex-shrink: 0;
+}
+
+/* 列表项描述 */
+.list-description {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* 列表项热度信息 */
+.list-popularity {
+  display: flex;
+  gap: 24rpx;
+  font-size: 22rpx;
+  margin-top: 4rpx;
+}

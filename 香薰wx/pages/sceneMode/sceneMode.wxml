@@ -1,0 +1,139 @@
+<!-- 场景模式页面 -->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">场景模式</text>
+    <text class="page-subtitle">选择适合您的香薰场景</text>
+  </view>
+
+  <!-- 选项卡切换 -->
+  <view class="tab-container">
+    <view class="tab-item {{currentTab === 'official' ? 'active' : ''}}" bindtap="switchTab" data-tab="official">
+      <text class="tab-text">官方场景</text>
+    </view>
+    <view class="tab-item {{currentTab === 'smart' ? 'active' : ''}}" bindtap="switchTab" data-tab="smart">
+      <text class="tab-text">智能推荐</text>
+    </view>
+  </view>
+
+  <!-- 官方场景列表 -->
+  <view class="scenes-container" wx:if="{{currentTab === 'official'}}">
+    <view class="scene-card" wx:for="{{officialScenes}}" wx:key="id" bindtap="onOfficialSceneTap" data-scene="{{item}}">
+      <view class="scene-image-container">
+        <image class="scene-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="scene-overlay"></view>
+        <view class="scene-badge">官方</view>
+      </view>
+      <view class="scene-content">
+        <text class="scene-name">{{item.name}}</text>
+        <text class="scene-description">{{item.description}}</text>
+        <view class="scene-tags">
+          <text class="tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+        </view>
+        <view class="scene-params">
+          <text class="params-title">预设参数:</text>
+          <view class="params-list">
+            <text class="param-item">喷头1: {{item.params.pump1}}%</text>
+            <text class="param-item">喷头2: {{item.params.pump2}}%</text>
+            <text class="param-item">灯光: {{item.params.lightColor}}</text>
+            <text class="param-item">亮度: {{item.params.lightBrightness}}%</text>
+          </view>
+        </view>
+        <view class="scene-actions">
+          <button class="apply-btn" catchtap="applyOfficialScene" data-scene="{{item}}">启用</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 智能推荐列表 -->
+  <view class="scenes-container" wx:if="{{currentTab === 'smart'}}">
+    <view class="smart-intro">
+      <text class="intro-title">智能推荐</text>
+      <text class="intro-desc">基于您的使用习惯和偏好，为您推荐最适合的场景模式</text>
+    </view>
+    
+    <view class="scene-card smart-card" wx:for="{{smartScenes}}" wx:key="id" bindtap="onSmartSceneTap" data-scene="{{item}}">
+      <view class="smart-header">
+        <view class="smart-icon">
+          <image src="/images/icons/ai.svg" mode="aspectFit"></image>
+        </view>
+        <view class="smart-info">
+          <text class="smart-name">{{item.name}}</text>
+          <text class="smart-time">{{item.generatedTime}}</text>
+        </view>
+      </view>
+      
+      <view class="smart-content">
+        <view class="smart-reason">
+          <text class="reason-title">推荐理由</text>
+          <text class="reason-text">{{item.reason}}</text>
+        </view>
+        
+        <view class="smart-params">
+          <text class="params-title">推荐参数</text>
+          <view class="params-list">
+            <text class="param-item">喷头1: {{item.params.pump1}}%</text>
+            <text class="param-item">喷头2: {{item.params.pump2}}%</text>
+            <text class="param-item">灯光: {{item.params.lightColor}}</text>
+            <text class="param-item">亮度: {{item.params.lightBrightness}}%</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="scene-actions">
+        <button class="apply-btn" catchtap="applySmartScene" data-scene="{{item}}">应用</button>
+      </view>
+    </view>
+    
+    <view class="refresh-container" wx:if="{{smartScenes.length > 0}}">
+      <button class="refresh-btn" bindtap="refreshSmartScenes">
+        <image class="refresh-icon" src="/images/icons/refresh.svg" mode="aspectFit"></image>
+        <text>换一批推荐</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 自定义场景按钮 -->
+  <view class="custom-scene-btn" bindtap="onCustomScene">
+    <view class="btn-icon">+</view>
+    <text class="btn-text">自定义场景</text>
+  </view>
+</view>
+
+<!-- 自定义场景弹窗 -->
+<view class="modal-mask" wx:if="{{showModal}}" bindtap="onCloseModal">
+  <view class="modal-content" catchtap="">
+    <view class="modal-header">
+      <text class="modal-title">自定义场景</text>
+      <view class="modal-close" bindtap="onCloseModal">×</view>
+    </view>
+    
+    <view class="modal-body">
+      <view class="form-item">
+        <text class="form-label">场景名称</text>
+        <input class="form-input" placeholder="请输入场景名称" value="{{customScene.name}}" bindinput="onNameInput" />
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">场景描述</text>
+        <textarea class="form-textarea" placeholder="请输入场景描述" value="{{customScene.description}}" bindinput="onDescInput" />
+      </view>
+      
+      <view class="form-item">
+        <text class="form-label">场景颜色</text>
+        <view class="color-picker">
+          <view class="color-item {{customScene.color === item.color ? 'active' : ''}}" 
+                wx:for="{{colorOptions}}" wx:key="id" 
+                bindtap="onSelectColor" data-color="{{item.color}}"
+                style="background-color: {{item.color}}"></view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="modal-footer">
+      <button class="btn btn-secondary" bindtap="onCloseModal">取消</button>
+      <button class="btn btn-primary" bindtap="onSaveScene">保存</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>场景模式预览</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 375px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .page-title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #333;
+      background: linear-gradient(90deg, #FF6B6B, #FF8E53);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(255, 107, 107, 0.1);
+    }
+    
+    .scene-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .scene-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .scene-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    
+    .scene-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .scene-content {
+      padding: 15px;
+    }
+    
+    .scene-name {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #333;
+    }
+    
+    .scene-desc {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    
+    .scene-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    
+    .scene-tag {
+      background-color: rgba(255, 107, 107, 0.1);
+      color: #FF6B6B;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+    
+    .custom-btn {
+      margin-top: 20px;
+      background: linear-gradient(90deg, #FF6B6B, #FF8E53);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 30px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+      transition: all 0.3s ease;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .custom-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+    }
+    
+    .modal-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      width: 80%;
+      max-width: 300px;
+    }
+    
+    .modal-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    
+    .form-group {
+      margin-bottom: 15px;
+    }
+    
+    .form-label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+      color: #333;
+    }
+    
+    .form-input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    
+    .color-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 5px;
+    }
+    
+    .color-option {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    
+    .color-option.active {
+      border-color: #333;
+    }
+    
+    .modal-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    
+    .modal-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+    }
+    
+    .cancel-btn {
+      background-color: #f5f5f5;
+      color: #666;
+    }
+    
+    .save-btn {
+      background-color: #FF6B6B;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="page-title">场景模式</div>
+    
+    <div class="scene-list">
+      <div class="scene-card">
+        <img src="images/scenes/calm bedroom.jpg" alt="放松模式" class="scene-image">
+        <div class="scene-content">
+          <div class="scene-name">放松模式</div>
+          <div class="scene-desc">舒缓压力，放松身心，适合下班后的休息时光</div>
+          <div class="scene-tags">
+            <span class="scene-tag">舒缓</span>
+            <span class="scene-tag">减压</span>
+            <span class="scene-tag">放松</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="scene-card">
+        <img src="images/scenes/work from home desk.jpg" alt="专注模式" class="scene-image">
+        <div class="scene-content">
+          <div class="scene-name">专注模式</div>
+          <div class="scene-desc">提高注意力，增强专注力，适合工作学习时使用</div>
+          <div class="scene-tags">
+            <span class="scene-tag">专注</span>
+            <span class="scene-tag">提神</span>
+            <span class="scene-tag">高效</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="scene-card">
+        <img src="images/scenes/calm bedroom.jpg" alt="睡眠模式" class="scene-image">
+        <div class="scene-content">
+          <div class="scene-name">睡眠模式</div>
+          <div class="scene-desc">营造宁静氛围，帮助入睡，提升睡眠质量</div>
+          <div class="scene-tags">
+            <span class="scene-tag">助眠</span>
+            <span class="scene-tag">宁静</span>
+            <span class="scene-tag">舒适</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="scene-card">
+        <img src="images/scenes/romantic.jpg" alt="浪漫模式" class="scene-image">
+        <div class="scene-content">
+          <div class="scene-name">浪漫模式</div>
+          <div class="scene-desc">温馨浪漫的氛围，适合与爱人共度的美好时光</div>
+          <div class="scene-tags">
+            <span class="scene-tag">浪漫</span>
+            <span class="scene-tag">温馨</span>
+            <span class="scene-tag">约会</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="scene-card">
+        <img src="images/scenes/mindfulness space.jpg" alt="冥想模式" class="scene-image">
+        <div class="scene-content">
+          <div class="scene-name">冥想模式</div>
+          <div class="scene-desc">营造安静的冥想环境，帮助您放松身心</div>
+          <div class="scene-tags">
+            <span class="scene-tag">安静</span>
+            <span class="scene-tag">冥想</span>
+            <span class="scene-tag">放松</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <button class="custom-btn" onclick="showModal()">自定义场景</button>
+  </div>
+  
+  <div class="modal" id="customModal">
+    <div class="modal-content">
+      <div class="modal-title">自定义场景</div>
+      
+      <div class="form-group">
+        <label class="form-label">场景名称</label>
+        <input type="text" class="form-input" id="sceneName" placeholder="请输入场景名称">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">场景描述</label>
+        <input type="text" class="form-input" id="sceneDesc" placeholder="请输入场景描述">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">主题颜色</label>
+        <div class="color-options">
+          <div class="color-option active" style="background-color: #FF6B6B" data-color="#FF6B6B"></div>
+          <div class="color-option" style="background-color: #4ECDC4" data-color="#4ECDC4"></div>
+          <div class="color-option" style="background-color: #45B7D1" data-color="#45B7D1"></div>
+          <div class="color-option" style="background-color: #96CEB4" data-color="#96CEB4"></div>
+          <div class="color-option" style="background-color: #FFEAA7" data-color="#FFEAA7"></div>
+          <div class="color-option" style="background-color: #DDA0DD" data-color="#DDA0DD"></div>
+          <div class="color-option" style="background-color: #98D8C8" data-color="#98D8C8"></div>
+          <div class="color-option" style="background-color: #F7DC6F" data-color="#F7DC6F"></div>
+        </div>
+      </div>
+      
+      <div class="modal-buttons">
+        <button class="modal-btn cancel-btn" onclick="hideModal()">取消</button>
+        <button class="modal-btn save-btn" onclick="saveScene()">保存</button>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // 场景卡片点击事件
+    document.querySelectorAll('.scene-card').forEach(card => {
+      card.addEventListener('click', function() {
+        const sceneName = this.querySelector('.scene-name').textContent;
+        alert(`已选择场景: ${sceneName}`);
+      });
+    });
+    
+    // 显示自定义场景弹窗
+    function showModal() {
+      document.getElementById('customModal').style.display = 'block';
+    }
+    
+    // 隐藏自定义场景弹窗
+    function hideModal() {
+      document.getElementById('customModal').style.display = 'none';
+      // 重置表单
+      document.getElementById('sceneName').value = '';
+      document.getElementById('sceneDesc').value = '';
+      // 重置颜色选择
+      document.querySelectorAll('.color-option').forEach(option => {
+        option.classList.remove('active');
+      });
+      document.querySelector('.color-option').classList.add('active');
+    }
+    
+    // 颜色选择
+    document.querySelectorAll('.color-option').forEach(option => {
+      option.addEventListener('click', function() {
+        document.querySelectorAll('.color-option').forEach(opt => {
+          opt.classList.remove('active');
+        });
+        this.classList.add('active');
+      });
+    });
+    
+    // 保存自定义场景
+    function saveScene() {
+      const name = document.getElementById('sceneName').value.trim();
+      const desc = document.getElementById('sceneDesc').value.trim();
+      const selectedColor = document.querySelector('.color-option.active').dataset.color;
+      
+      if (!name) {
+        alert('请输入场景名称');
+        return;
+      }
+      
+      if (!desc) {
+        alert('请输入场景描述');
+        return;
+      }
+      
+      // 模拟保存场景
+      alert(`场景 "${name}" 创建成功！`);
+      hideModal();
+    }
+    
+    // 点击模态框外部关闭
+    document.getElementById('customModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        hideModal();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!--pages/commentDetail/commentDetail.wxml-->
+<view class="comment-detail">
+  <!-- 帖子详情 -->
+  <view class="post-card" wx:if="{{post}}">
+    <!-- 修改1：统一使用post.commentCount -->
+    <view class="section-title">全部评论 ({{post.commentCount || 0}})</view>
+    
+    <view class="post-header">
+      <image class="user-avatar" src="{{post.userAvatar || 'https://picsum.photos/seed/default-avatar/100/100.jpg'}}" />
+      <view class="user-info">
+        <text class="user-name">{{post.userName}}</text>
+        <text class="post-time">{{post.createTime}}</text>
+      </view>
+    </view>
+    
+    <view class="post-content">
+      <text>{{post.content}}</text>
+      <image class="post-image" src="{{post.image || '/images/plants/lavender.jpg'}}" mode="aspectFit" wx:if="{{post.image}}" />
+      
+      <view class="post-fragrance" wx:if="{{post.fragrance}}">
+        <text class="fragrance-label">关联香型：</text>
+        <text class="fragrance-name">{{post.fragrance.name}}</text>
+      </view>
+    </view>
+    
+    <view class="post-actions">
+      <view class="action-item" bindtap="onLikePost">
+        <text class="iconfont icon-like {{post.isLiked ? 'liked' : ''}}"></text>
+        <text class="action-count">{{post.likeCount || 0}}</text>
+      </view>
+      <view class="action-item">
+        <text class="iconfont icon-comment"></text>
+        <text class="action-count">{{post.commentCount || 0}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评论输入框 -->
+  <view class="comment-input-section">
+    <view class="input-container">
+      <input 
+        class="comment-input" 
+        placeholder="写下你的评论..." 
+        value="{{commentText}}" 
+        bindinput="onCommentInput"
+      />
+      <button class="submit-btn" bindtap="onSubmitComment">发表</button>
+    </view>
+  </view>
+
+  <!-- 评论列表 -->
+  <view class="comments-section">
+    <!-- 修改2：也使用post.commentCount，保持一致性 -->
+    <view class="section-title">全部评论 ({{post.commentCount || 0}})</view>
+    
+    <!-- 修改3：添加一个提示，说明已加载/总评论数 -->
+    <view class="comment-count-tip" wx:if="{{comments.length > 0 && comments.length < post.commentCount}}">
+      <text>已加载 {{comments.length}} 条评论，共 {{post.commentCount}} 条</text>
+    </view>
+    
+    <view class="comment-list">
+      <view class="comment-item" wx:for="{{comments}}" wx:key="id">
+        <view class="comment-header">
+          <image class="user-avatar" src="{{item.userAvatar || 'https://picsum.photos/seed/default-avatar/100/100.jpg'}}" />
+          <view class="user-info">
+            <text class="user-name">{{item.userName || '匿名用户'}}</text>
+            <text class="comment-time">{{item.createTime || ''}}</text>
+          </view>
+        </view>
+        
+        <view class="comment-content">
+          <text>{{item.content}}</text>
+        </view>
+        
+        <view class="comment-actions">
+          <view class="action-item" bindtap="onLikeComment" data-index="{{index}}">
+            <text class="iconfont icon-like {{item.isLiked ? 'liked' : ''}}"></text>
+            <text class="action-count">{{item.likeCount || 0}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore}}" bindtap="onLoadMore">
+      <text>加载更多评论</text>
+    </view>
+    
+    <view class="no-more" wx:if="{{!hasMore && comments.length > 0}}">
+      <!-- 修改4：显示所有评论已加载 -->
+      <text>已加载全部评论 (共 {{post.commentCount || 0}} 条)</text>
+    </view>
+    
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{comments.length === 0}}">
+      <text class="empty-text">暂无评论，快来发表第一条评论吧~</text>
+    </view>
+  </view>
+</view>

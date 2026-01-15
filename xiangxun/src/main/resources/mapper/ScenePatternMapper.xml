@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xiangxun.mapper.ScenePatternMapper">
+    
+    <resultMap id="BaseResultMap" type="com.xiangxun.entity.ScenePattern">
+        <id column="id" property="id" />
+        <result column="pattern_name" property="patternName" />
+        <result column="pattern_type" property="patternType" />
+        <result column="description" property="description" />
+        <result column="background_image" property="backgroundImage" />
+        <result column="parameters" property="parameters" typeHandler="com.xiangxun.handler.JsonTypeHandler" />
+        <result column="usage_count" property="usageCount" />
+        <result column="avg_rating" property="avgRating" />
+        <result column="is_active" property="isActive" />
+        <result column="created_at" property="createdAt" />
+        <result column="updated_at" property="updatedAt" />
+    </resultMap>
+
+</mapper>

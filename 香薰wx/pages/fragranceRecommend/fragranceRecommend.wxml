@@ -1,0 +1,101 @@
+<!-- fragranceRecommend.wxml -->
+<view class="container">
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading-container card shadow-sm">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在加载推荐香型...</text>
+  </view>
+
+  <!-- 内容区域（非加载状态） -->
+  <view wx:else>
+    <!-- 分类选择器 -->
+    <scroll-view class="category-scroll card shadow-sm fade-in" scroll-x>
+      <view 
+        class="category-item {{currentCategory === 'all' ? 'active' : ''}}"
+        data-category="all"
+        bindtap="onCategorySelect"
+      >
+        全部
+      </view>
+      <view 
+        class="category-item {{currentCategory === 'fresh' ? 'active' : ''}}"
+        data-category="fresh"
+        bindtap="onCategorySelect"
+      >
+        清新
+      </view>
+      <view 
+        class="category-item {{currentCategory === 'floral' ? 'active' : ''}}"
+        data-category="floral"
+        bindtap="onCategorySelect"
+      >
+        花香
+      </view>
+      <view 
+        class="category-item {{currentCategory === 'woody' ? 'active' : ''}}"
+        data-category="woody"
+        bindtap="onCategorySelect"
+      >
+        木质
+      </view>
+      <view 
+        class="category-item {{currentCategory === 'fruit' ? 'active' : ''}}"
+        data-category="fruit"
+        bindtap="onCategorySelect"
+      >
+        果香
+      </view>
+      <view 
+        class="category-item {{currentCategory === 'spicy' ? 'active' : ''}}"
+        data-category="spicy"
+        bindtap="onCategorySelect"
+      >
+        辛辣
+      </view>
+    </scroll-view>
+
+    <!-- 香型列表容器 -->
+    <view class="fragrance-list">
+      <!-- 无数据时显示空状态 -->
+      <view wx:if="{{!hasFragrances}}" class="empty-container card shadow-sm">
+        <text class="empty-text">暂无推荐香型</text>
+      </view>
+
+      <!-- 有数据时循环渲染列表 -->
+      <block wx:else>
+        <view 
+          wx:for="{{fragrances}}" 
+          wx:key="id" 
+          class="fragrance-item card shadow-sm fade-in"
+          bindtap="onFragranceTap" 
+          data-id="{{item.id}}"
+        >
+          <view class="fragrance-image">
+            <image src="{{item.imageUrl || '/images/rose.jpg'}}" mode="aspectFill"></image>
+          </view>
+          <view class="fragrance-info">
+            <text class="fragrance-name">{{item.name}}</text>
+            <text class="fragrance-description">{{item.description}}</text>
+            <view class="fragrance-tags">
+              <view class="tag">{{item.categoryText}}</view>
+              <view class="tag intensity-{{item.intensity}}">{{item.intensityText}}</view>
+            </view>
+            <view class="fragrance-rating">
+              <text class="rating-text">{{item.rating}}分</text>
+              <view class="stars">
+                <text class="star {{item.rating >= 1 ? 'filled' : ''}}">★</text>
+                <text class="star {{item.rating >= 2 ? 'filled' : ''}}">★</text>
+                <text class="star {{item.rating >= 3 ? 'filled' : ''}}">★</text>
+                <text class="star {{item.rating >= 4 ? 'filled' : ''}}">★</text>
+                <text class="star {{item.rating >= 5 ? 'filled' : ''}}">★</text>
+              </view>
+            </view>
+          </view>
+          <view class="apply-btn" catchtap="onApplyToDevice" data-id="{{item.id}}">
+            应用
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

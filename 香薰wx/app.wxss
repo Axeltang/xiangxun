@@ -1,0 +1,6 @@
+/**app.wxss**/
+/* 引入主题样式 */
+@import './styles/theme.wxss';
+
+/* 全局样式 - 主要样式已在theme.wxss中定义 */
+

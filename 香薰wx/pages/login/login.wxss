@@ -1,0 +1,324 @@
+/**login.wxss**/
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #f7f7f7;
+  position: relative;
+}
+
+/* 微信登录背景 */
+.wechat-bg {
+  width: 100%;
+  height: 380rpx;
+  background: linear-gradient(to bottom, #07c160, #06ad56);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wechat-logo {
+  width: 160rpx;
+  height: 160rpx;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.wechat-logo::before {
+  content: "";
+  position: absolute;
+  width: 100rpx;
+  height: 100rpx;
+  background-color: #07c160;
+  border-radius: 50%;
+}
+
+/* 应用信息 */
+.app-info {
+  margin-top: -60rpx;
+  width: 90%;
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+  margin-bottom: 40rpx;
+}
+
+.app-icon-placeholder {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.app-icon-placeholder::before {
+  content: "香";
+  color: white;
+  font-size: 48rpx;
+  font-weight: bold;
+}
+
+.app-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.app-desc {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 登录步骤指示器 */
+.login-steps {
+  width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40rpx;
+  padding: 0 20rpx;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.step-number {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background-color: #e0e0e0;
+  color: #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 500;
+  margin-bottom: 10rpx;
+  transition: all 0.3s ease;
+}
+
+.step.active .step-number {
+  background-color: #07c160;
+  color: white;
+  box-shadow: 0 2rpx 10rpx rgba(7, 193, 96, 0.3);
+}
+
+.step-text {
+  font-size: 22rpx;
+  color: #999;
+  transition: color 0.3s ease;
+}
+
+.step.active .step-text {
+  color: #07c160;
+  font-weight: 500;
+}
+
+.step-line {
+  flex: 1;
+  height: 4rpx;
+  background-color: #e0e0e0;
+  margin: 0 10rpx;
+  position: relative;
+  top: -30rpx;
+  z-index: 1;
+  transition: background-color 0.3s ease;
+}
+
+.step-line.active {
+  background-color: #07c160;
+}
+
+/* 用户信息预览区 */
+.user-preview {
+  margin-top: 20rpx;
+  margin-bottom: 40rpx;
+  width: 90%;
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.preview-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  margin-bottom: 20rpx;
+}
+
+.preview-name {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+/* 用户信息区域 - 来自index.wxss */
+.userinfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #aaa;
+  width: 80%;
+  margin-bottom: 40rpx;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.userinfo-avatar {
+  overflow: hidden;
+  width: 128rpx;
+  height: 128rpx;
+  margin: 20rpx;
+  border-radius: 50%;
+}
+
+.avatar-wrapper {
+  padding: 0;
+  width: 128rpx !important;
+  height: 128rpx !important;
+  border-radius: 50%;
+  margin: 20rpx;
+  background-color: #f0f0f0;
+}
+
+.avatar {
+  width: 128rpx;
+  height: 128rpx;
+  border-radius: 50%;
+}
+
+.nickname-wrapper {
+  display: flex;
+  width: 100%;
+  padding: 16rpx;
+  box-sizing: border-box;
+  border-top: 1rpx solid #eee;
+  background-color: #fff;
+  flex-direction: column;
+  margin-top: 20rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.nickname-label {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.nickname-input {
+  flex: 1;
+  font-size: 32rpx;
+  color: #333;
+  border: none;
+  outline: none;
+  background-color: transparent;
+}
+
+.userinfo-nickname {
+  color: #333;
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.profile-btn {
+  margin-top: 40rpx;
+  background-color: #07c160;
+  color: white;
+  border-radius: 99px;
+  padding: 20rpx 40rpx;
+  font-size: 32rpx;
+}
+
+/* 登录区域 */
+.login-section {
+  width: 90%;
+  margin-bottom: 40rpx;
+}
+
+/* 微信登录按钮 */
+.wechat-login-btn {
+  width: 100%;
+  height: 96rpx;
+  background-color: #07c160;
+  border-radius: 48rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 34rpx;
+  font-weight: 500;
+  box-shadow: 0 4rpx 20rpx rgba(7, 193, 96, 0.3);
+  transition: all 0.2s ease;
+}
+
+.wechat-login-btn::after {
+  border: none;
+}
+
+.wechat-login-btn:active {
+  background-color: #06ad56;
+  transform: scale(0.98);
+}
+
+.wechat-login-btn[disabled] {
+  background-color: #9ed9b7;
+  transform: scale(1);
+}
+
+.btn-text {
+  color: white;
+}
+
+/* 协议信息 */
+.agreement {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.agreement-text {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.link {
+  font-size: 22rpx;
+  color: #1989fa;
+  margin: 0 4rpx;
+}
+
+.link:active {
+  opacity: 0.8;
+}

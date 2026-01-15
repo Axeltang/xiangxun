@@ -1,0 +1,241 @@
+<!-- fragranceDetail.wxml -->
+<view class="container">
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 内容区域 -->
+  <view wx:else class="content">
+    <!-- 香型图片 -->
+    <view class="fragrance-image-container">
+      <image 
+        class="fragrance-image"
+        src="{{fragrance.image || fragrance.backgroundImage || '/images/plants/lavender.jpg'}}"
+        mode="aspectFill"
+        bindload="onImageLoad"
+        binderror="onImageError"
+      />
+      <view wx:if="{{fragrance.isNew}}" class="new-badge">新品</view>
+    </view>
+    
+    <!-- 香型基本信息 -->
+    <view class="fragrance-basic-info">
+      <view class="fragrance-name">{{fragrance.name}}</view>
+      <view class="fragrance-category">{{fragrance.category === 'fresh' ? '清新' : 
+                                        fragrance.category === 'floral' ? '花香' : 
+                                        fragrance.category === 'woody' ? '木质' : 
+                                        fragrance.category === 'fruity' ? '果香' : 
+                                        fragrance.category === 'spicy' ? '辛辣' : '其他'}}</view>
+      <view class="fragrance-stats">
+        <view class="stat-item">
+          <text class="stat-label">热度值：</text>
+          <text class="stat-value">{{fragrance.popularity}}</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-label">好评率：</text>
+          <text class="stat-value">{{fragrance.rating}}%</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-label">社区讨论：</text>
+          <text class="stat-value">{{fragrance.communityPosts || 0}}</text>
+        </view>
+      </view>
+      <view class="fragrance-description">{{fragrance.description}}</view>
+    </view>
+    
+    <!-- 香型官方信息 -->
+    <view class="fragrance-official-info">
+      <view class="section-title">香型故事</view>
+      <view class="section-content">{{fragrance.story}}</view>
+      
+      <view class="section-title">主要原料</view>
+      <view class="ingredients-list">
+        <view wx:for="{{fragrance.ingredients}}" wx:key="index" class="ingredient-item">
+          {{item}}
+        </view>
+      </view>
+      
+      <view class="section-title">功效</view>
+      <view class="benefits-list">
+        <view wx:for="{{fragrance.benefits}}" wx:key="index" class="benefit-item">
+          {{item}}
+        </view>
+      </view>
+      
+      <view class="section-title">适用场景</view>
+      <view class="usage-list">
+        <view wx:for="{{fragrance.usage}}" wx:key="index" class="usage-item">
+          {{item}}
+        </view>
+      </view>
+    </view>
+    
+    <!-- 新增：社区讨论入口 -->
+    <view class="community-discussion-section">
+      <view class="section-header">
+        <text class="section-title">社区讨论</text>
+        <view class="view-all" bindtap="onViewAllDiscussions">
+          <text class="view-all-text">查看全部</text>
+          <text class="view-all-arrow">→</text>
+        </view>
+      </view>
+      
+      <!-- 热门话题 -->
+      <view class="hot-topics" wx:if="{{hotTopics.length > 0}}">
+        <view class="topics-title">热门话题</view>
+        <view class="topics-list">
+          <view 
+            wx:for="{{hotTopics}}" 
+            wx:key="id"
+            class="topic-tag"
+            data-topic="{{item}}"
+            bindtap="onTopicTap"
+          >
+            #{{item.title}}
+          </view>
+        </view>
+      </view>
+      
+      <!-- 精选评论 -->
+      <view class="featured-comments" wx:if="{{featuredComments.length > 0}}">
+        <view class="comments-title">精选评论</view>
+        <view 
+          wx:for="{{featuredComments}}" 
+          wx:key="id"
+          class="comment-card"
+          data-comment="{{item}}"
+          bindtap="onCommentTap"
+        >
+          <view class="comment-header">
+            <image class="user-avatar" src="{{item.userAvatar || '/images/icons/user-default.png'}}" />
+            <view class="user-info">
+              <text class="user-name">{{item.userName}}</text>
+              <text class="create-time">{{item.createTime}}</text>
+            </view>
+            <view class="comment-rating">
+              <text wx:for="{{[1,2,3,4,5]}}" wx:key="index" class="star-text">{{index < item.rating ? '★' : '☆'}}</text>
+            </view>
+          </view>
+          <view class="comment-content">{{item.content}}</view>
+          <view class="comment-stats">
+            <view class="stat-item">
+              <text class="stat-icon">👍</text>
+              <text class="stat-value">{{item.likeCount}}</text>
+            </view>
+            <view class="stat-item">
+              <text class="stat-icon">💬</text>
+              <text class="stat-value">{{item.commentCount}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 参与讨论按钮 -->
+      <view class="join-discussion" bindtap="onJoinDiscussion">
+        <text class="join-text">参与讨论</text>
+        <text class="join-arrow">→</text>
+      </view>
+    </view>
+    
+    <!-- UGC内容区域 -->
+    <view class="ugc-section">
+      <view class="section-header">
+        <view class="header-left">
+          <text class="section-title">用户评价</text>
+          <text class="section-count">({{ugcList.length}})</text>
+        </view>
+        <view class="sort-container">
+          <view 
+            wx:for="{{sortOptions}}" 
+            wx:key="id"
+            class="sort-item {{sortBy === item.id ? 'active' : ''}}"
+            data-sort="{{item.id}}"
+            bindtap="onSortChange"
+          >
+            {{item.name}}
+          </view>
+        </view>
+      </view>
+      
+      <!-- 评论输入框 -->
+      <view class="comment-input-container">
+        <image class="user-avatar" src="{{userInfo.avatar || '/images/icons/user-default.png'}}" />
+        <input 
+          class="comment-input"
+          placeholder="分享您的使用体验..."
+          value="{{commentText}}"
+          bindinput="onCommentInput"
+        />
+        <button 
+          class="submit-btn"
+          disabled="{{!commentText.trim()}}"
+          bindtap="onSubmitComment"
+        >
+          发布
+        </button>
+      </view>
+      
+      <!-- UGC列表 -->
+      <scroll-view 
+        class="ugc-list" 
+        scroll-y="true" 
+        bindscrolltolower="onLoadMore"
+        lower-threshold="100"
+      >
+        <view wx:for="{{ugcList}}" wx:key="id" class="ugc-item">
+          <view class="ugc-header">
+            <image class="user-avatar" src="{{item.userAvatar || '/images/icons/user-default.png'}}" />
+            <view class="user-info">
+              <text class="user-name">{{item.userName}}</text>
+              <text class="create-time">{{item.createTime}}</text>
+            </view>
+            <view class="rating">
+              <view wx:for="[1,2,3,4,5]" wx:key="index" class="star">
+                <text class="star-text">{{index < item.rating ? '★' : '☆'}}</text>
+              </view>
+            </view>
+          </view>
+          
+          <view class="ugc-content">{{item.content}}</view>
+          
+          <image wx:if="{{item.image}}" class="ugc-image" src="{{item.image || '/images/plants/lavender.jpg'}}" />
+          
+          <view class="ugc-actions">
+            <view class="action-item" bindtap="onLikeUGC" data-index="{{index}}">
+              <text class="action-icon">{{item.isLiked ? '❤️' : '🤍'}}</text>
+              <text class="action-text">{{item.likeCount}}</text>
+            </view>
+            <view class="action-item" bindtap="onCommentUGC" data-index="{{index}}">
+              <text class="action-icon">💬</text>
+              <text class="action-text">{{item.commentCount}}</text>
+            </view>
+          </view>
+        </view>
+        
+        <!-- 加载更多指示器 -->
+        <view wx:if="{{loadingMore}}" class="loading-more">
+          <view class="loading-spinner"></view>
+          <text class="loading-text">加载中...</text>
+        </view>
+        
+        <!-- 没有更多数据提示 -->
+        <view wx:elif="{{!hasMore && ugcList.length > 0}}" class="no-more">
+          <text class="no-more-text">没有更多评价了</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+  
+  <!-- 固定底部操作栏 -->
+  <view class="bottom-action-bar">
+    <view class="action-button share" bindtap="onShareFragrance">
+      <text class="action-icon">📤</text>
+      <text class="action-text">分享</text>
+    </view>
+    <view class="action-button use" bindtap="onUseFragrance">
+      <text class="action-text">使用此香型</text>
+    </view>
+  </view>
+</view>

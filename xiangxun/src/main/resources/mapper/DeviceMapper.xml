@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xiangxun.mapper.DeviceMapper">
+
+    <!-- 根据设备序列号查询设备 -->
+    <select id="selectByDeviceSn" resultType="com.xiangxun.entity.Device">
+        SELECT * FROM device WHERE device_sn = #{deviceSn} AND deleted_at IS NULL
+    </select>
+
+</mapper>

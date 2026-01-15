@@ -1,0 +1,163 @@
+<!-- 香薰统计与历史记录界面 -->
+<view class="usage-stats-container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-content">
+      <image class="back-icon" src="/images/icons/home.svg" bindtap="onBack" mode="aspectFit"></image>
+      <text class="page-title">使用统计</text>
+      <view class="header-placeholder"></view>
+    </view>
+    <text class="page-subtitle">查看香薰使用记录和数据统计</text>
+  </view>
+
+  <!-- 统计概览 -->
+  <view class="stats-overview fade-in">
+    <view class="card-title">
+      <image class="card-icon" src="/images/icons/check.svg" mode="aspectFit"></image>
+      <text>本周概览</text>
+    </view>
+    
+    <view class="stats-grid">
+      <!-- 使用时长 -->
+      <view class="stat-card">
+        <view class="stat-icon">
+          <image class="icon" src="/images/icons/home.svg" mode="aspectFit"></image>
+        </view>
+        <view class="stat-content">
+          <text class="stat-value">12.5</text>
+          <text class="stat-label">小时</text>
+        </view>
+        <view class="stat-description">
+          <text>总使用时长</text>
+        </view>
+      </view>
+      
+      <!-- 使用次数 -->
+      <view class="stat-card">
+        <view class="stat-icon">
+          <image class="icon" src="/images/icons/aroma.svg" mode="aspectFit"></image>
+        </view>
+        <view class="stat-content">
+          <text class="stat-value">38</text>
+          <text class="stat-label">次</text>
+        </view>
+        <view class="stat-description">
+          <text>总使用次数</text>
+        </view>
+      </view>
+      
+      <!-- 平均时长 -->
+      <view class="stat-card">
+        <view class="stat-icon">
+          <image class="icon" src="/images/icons/check.svg" mode="aspectFit"></image>
+        </view>
+        <view class="stat-content">
+          <text class="stat-value">19.7</text>
+          <text class="stat-label">分钟</text>
+        </view>
+        <view class="stat-description">
+          <text>平均单次时长</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最常用场景 -->
+  <view class="most-used-scene fade-in">
+    <view class="card-title">
+      <image class="card-icon" src="/images/icons/aroma.svg" mode="aspectFit"></image>
+      <text>最常用场景</text>
+    </view>
+    
+    <view class="scene-card">
+      <view class="scene-icon sleep">
+        <image class="icon" src="/images/icons/home.svg" mode="aspectFit"></image>
+      </view>
+      <view class="scene-info">
+        <text class="scene-name">睡眠场景</text>
+        <text class="scene-frequency">本周使用 15 次</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 使用历史 -->
+  <view class="usage-history fade-in">
+    <view class="card-title">
+      <image class="card-icon" src="/images/icons/home.svg" mode="aspectFit"></image>
+      <text>使用历史</text>
+    </view>
+    
+    <view class="history-list">
+      <!-- 历史记录项 -->
+      <view class="history-item">
+        <view class="history-time">
+          <text class="time-date">今天</text>
+          <text class="time-hour">20:30</text>
+        </view>
+        <view class="history-info">
+          <view class="info-content">
+            <text class="info-scene">睡眠场景</text>
+            <text class="info-duration">使用了 45 分钟</text>
+          </view>
+          <image class="info-icon" src="/images/icons/check.svg" mode="aspectFit"></image>
+        </view>
+      </view>
+      
+      <view class="history-item">
+        <view class="history-time">
+          <text class="time-date">今天</text>
+          <text class="time-hour">14:20</text>
+        </view>
+        <view class="history-info">
+          <view class="info-content">
+            <text class="info-scene">工作场景</text>
+            <text class="info-duration">使用了 30 分钟</text>
+          </view>
+          <image class="info-icon" src="/images/icons/aroma.svg" mode="aspectFit"></image>
+        </view>
+      </view>
+      
+      <view class="history-item">
+        <view class="history-time">
+          <text class="time-date">昨天</text>
+          <text class="time-hour">21:15</text>
+        </view>
+        <view class="history-info">
+          <view class="info-content">
+            <text class="info-scene">睡眠场景</text>
+            <text class="info-duration">使用了 60 分钟</text>
+          </view>
+          <image class="info-icon" src="/images/icons/check.svg" mode="aspectFit"></image>
+        </view>
+      </view>
+      
+      <view class="history-item">
+        <view class="history-time">
+          <text class="time-date">昨天</text>
+          <text class="time-hour">10:45</text>
+        </view>
+        <view class="history-info">
+          <view class="info-content">
+            <text class="info-scene">阅读场景</text>
+            <text class="info-duration">使用了 40 分钟</text>
+          </view>
+          <image class="info-icon" src="/images/icons/home.svg" mode="aspectFit"></image>
+        </view>
+      </view>
+      
+      <view class="history-item">
+        <view class="history-time">
+          <text class="time-date">3天前</text>
+          <text class="time-hour">19:30</text>
+        </view>
+        <view class="history-info">
+          <view class="info-content">
+            <text class="info-scene">瑜伽场景</text>
+            <text class="info-duration">使用了 50 分钟</text>
+          </view>
+          <image class="info-icon" src="/images/icons/aroma.svg" mode="aspectFit"></image>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
